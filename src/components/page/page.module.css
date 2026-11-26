@@ -1,0 +1,566 @@
+/* ================= Page shell ================= */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-112);
+  width: min(var(--content-max), calc(100% - 2 * var(--page-gutter)));
+  margin: var(--gap-140) auto 0;
+}
+
+.pageNarrow {
+  width: min(1080px, calc(100% - 2 * var(--page-gutter)));
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-48);
+}
+
+.sectionTitle {
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.sectionTitleLeft {
+  color: var(--text-secondary);
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+/* ================= Page title ================= */
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-24);
+}
+
+.titleCenter {
+  align-items: center;
+  text-align: center;
+}
+
+.titleText {
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--text-quaternary);
+}
+
+.accentSecondary {
+  color: var(--text-secondary);
+}
+
+.subtitle {
+  max-width: 1260px;
+  color: var(--text-secondary);
+}
+
+.subtitle p + p {
+  margin-top: var(--gap-24);
+}
+
+.eyebrow {
+  color: var(--text-quaternary);
+}
+
+/* ================= Accordion ================= */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.accordionPanel {
+  padding: var(--padding-30) var(--padding-56) var(--padding-80);
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-24);
+  background: var(--bg-surface-mild);
+}
+
+.accItem {
+  border-bottom: 1px solid var(--border-base-mild);
+}
+
+.accButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-16);
+  width: 100%;
+  padding: var(--padding-30) 0;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.accButton:hover {
+  color: var(--text-secondary);
+}
+
+.accChevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 220ms ease;
+}
+
+.accButton[aria-expanded="true"] .accChevron {
+  transform: rotate(180deg);
+}
+
+.accPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms ease;
+}
+
+.accPanel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accInner {
+  overflow: hidden;
+}
+
+.accAnswer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 900px;
+  padding-bottom: var(--padding-30);
+  color: var(--text-secondary);
+}
+
+.accAnswer strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ================= Trust badges ================= */
+.trust {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-32);
+  padding: var(--padding-48) 64px var(--padding-80);
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-24);
+  background: var(--bg-surface-mild);
+}
+
+.trustItem {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-12);
+  min-width: 0;
+  text-align: center;
+}
+
+.trustDivider {
+  align-self: center;
+  width: 1px;
+  height: 109px;
+  background: var(--border-base-mild);
+}
+
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-16);
+  background: var(--bg-surface-mild);
+  color: var(--text-primary);
+}
+
+.trustTitle {
+  color: var(--text-primary);
+}
+
+.trustText {
+  color: var(--text-secondary);
+}
+
+/* ================= Contact details ================= */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-32);
+  width: 453px;
+  max-width: 100%;
+}
+
+.contactHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contactTitle {
+  color: var(--text-secondary);
+}
+
+.contactLead {
+  color: var(--text-secondary);
+}
+
+.dotLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-10);
+  padding: var(--padding-8) var(--padding-14) var(--padding-8) 0;
+  color: var(--status-neutral-text-strong);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--status-neutral-bg-strong);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-primary);
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-16);
+}
+
+.contactRowTop {
+  align-items: flex-start;
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.contactLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hours {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap-12);
+}
+
+.hoursLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 340px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours > span:last-child {
+  width: 100%;
+}
+
+.contactActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.outlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-12);
+  padding: var(--padding-20) var(--padding-36);
+  border: 1px solid var(--button-tertiary-default-border-default);
+  border-radius: var(--corner-radius-48);
+  color: var(--button-tertiary-default-text-default);
+}
+
+.outlineBtn:hover {
+  background: var(--button-secondary-bg-default);
+}
+
+/* ================= Map ================= */
+.map {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-24);
+}
+
+.mapLink img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.mapLink:hover img {
+  transform: scale(1.015);
+}
+
+.mapControl {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  border-radius: var(--corner-radius-24);
+  transition: box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.mapControl:hover {
+  background: rgba(253, 219, 157, 0.35);
+  box-shadow: 0 0 0 2px var(--border-base-subtle);
+}
+
+/* ================= Image carousel ================= */
+.carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-32);
+  width: 100%;
+}
+
+.carouselFrame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.rounded36 {
+  border-radius: var(--corner-radius-36);
+}
+
+.carouselSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 700ms ease,
+    transform 1200ms ease;
+}
+
+.carouselSlideActive {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================= Gallery ================= */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-56);
+}
+
+.galleryTrack {
+  display: flex;
+  gap: var(--gap-24);
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.galleryTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.galleryFill .galleryItem {
+  flex-basis: calc((100% - 2 * var(--gap-24)) / 3);
+}
+
+.galleryBleed {
+  width: calc(100% + 2 * 100px);
+  margin-inline: -100px;
+}
+
+.galleryItem {
+  display: flex;
+  flex: 0 0 380px;
+  flex-direction: column;
+  gap: var(--gap-16);
+  scroll-snap-align: start;
+}
+
+.galleryImage {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--corner-radius-16);
+}
+
+.galleryImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.galleryItem:hover .galleryImage img {
+  transform: scale(1.04);
+}
+
+.galleryCaption {
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.arrows {
+  display: flex;
+  gap: var(--gap-4);
+}
+
+.arrowNext {
+  background: var(--button-secondary-bg-hover);
+}
+
+/* ================= Shared panels ================= */
+.panel {
+  padding: var(--padding-48) var(--padding-40);
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-16);
+  background: var(--cream-100);
+  box-shadow: var(--shadow-subtle);
+}
+
+.mildPanel {
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-24);
+  background: var(--bg-surface-mild);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1023px) {
+  .trust {
+    padding: var(--padding-40) var(--padding-32);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    margin-top: 28px;
+  }
+
+  .title {
+    gap: var(--gap-12);
+  }
+
+  .actionsRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .actionsRow > *,
+  .center > a,
+  .center > button {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .accButton {
+    padding-block: 16px;
+  }
+
+  .accAnswer {
+    padding-bottom: 20px;
+  }
+
+  /* Trust badges stack into a list */
+  .trust {
+    flex-direction: column;
+    gap: var(--gap-20);
+    padding: var(--padding-24) 20px;
+  }
+
+  .trustItem {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 4px 16px;
+    align-items: start;
+    text-align: left;
+  }
+
+  .trustItem .iconTile {
+    grid-row: span 2;
+  }
+
+  .trustDivider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .contact {
+    gap: var(--gap-24);
+    width: 100%;
+  }
+
+  .contactActions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .outlineBtn {
+    min-height: 52px;
+    padding: 14px 20px;
+  }
+
+  /* Galleries: one big tile with the next one peeking in */
+  .galleryBleed {
+    width: calc(100% + 2 * var(--page-gutter));
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding-inline: var(--page-gutter);
+    scroll-padding-inline: var(--page-gutter);
+  }
+
+  .galleryTrack {
+    gap: 12px;
+  }
+
+  .galleryItem,
+  .galleryFill .galleryItem {
+    flex: 0 0 78%;
+  }
+
+  .arrows {
+    display: none;
+  }
+
+  .panel,
+  .mildPanel {
+    padding: var(--padding-32) 20px;
+  }
+}
+
+/* "Pickup until 19:00": the pickup shelf stays open after the shop closes */
+.pickupNote {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: 15px;
+  text-align: right;
+}

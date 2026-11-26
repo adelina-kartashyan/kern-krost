@@ -1,0 +1,328 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-56);
+  width: min(1226px, calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-48);
+  width: min(1101px, 100%);
+}
+
+/* ----- Summary ----- */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.bigStar {
+  color: var(--rating-icon-star-filled);
+}
+
+.valueText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.average {
+  color: var(--rating-text-primary);
+}
+
+.total {
+  color: var(--rating-text-secondary);
+}
+
+.vDivider {
+  width: 1px;
+  height: 86px;
+  background: var(--border-base-subtle);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 26px 317px 30px;
+  align-items: center;
+  column-gap: 11px;
+}
+
+.barLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--rating-text-primary);
+}
+
+.barStar {
+  color: var(--rating-icon-star-filled);
+}
+
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 1000px;
+  background: var(--data-progress-track-bg);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 1000px;
+  background: var(--data-progress-fill-bg);
+}
+
+.percent {
+  color: var(--rating-text-secondary);
+}
+
+/* ----- Reviews list: stacked, short centred divider between reviews ----- */
+.grid {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  padding-block: var(--padding-16);
+}
+
+.cell + .cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40%;
+  height: 1px;
+  background: var(--border-base-mild);
+  transform: translateX(-50%);
+}
+
+.cell:nth-child(n + 4) {
+  animation: review-in 320ms ease both;
+}
+
+@keyframes review-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.chevron {
+  display: inline-flex;
+  transition: transform 200ms ease;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-10);
+  width: 100%;
+  padding: 28px 32px 20px;
+  color: var(--text-secondary);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-16);
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-12);
+  width: 100%;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+  color: var(--avatar-text);
+}
+
+.avatar1 {
+  background: var(--avatar-bg-accent-1);
+}
+.avatar2 {
+  background: var(--avatar-bg-accent-2);
+}
+.avatar3 {
+  background: var(--avatar-bg-accent-3);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta {
+  color: var(--text-quaternary);
+}
+
+.text {
+  padding-bottom: var(--padding-6);
+}
+
+.cardFoot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.helpful {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-4);
+  padding: var(--padding-6) var(--padding-12);
+  border: 1px solid var(--button-tertiary-subtle-border-default);
+  border-radius: var(--corner-radius-10);
+  background: var(--button-tertiary-subtle-bg-default);
+  color: var(--button-secondary-text-default);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.helpful:hover,
+.helpful[aria-pressed="true"] {
+  background: var(--button-tertiary-subtle-bg-pressed);
+  border-color: var(--button-tertiary-subtle-border-pressed);
+}
+
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-4);
+  padding: 0 var(--padding-6);
+  color: var(--status-success-text-strong);
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .rating {
+    gap: var(--gap-24);
+  }
+
+  .summary {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .vDivider {
+    display: none;
+  }
+
+  .bars {
+    width: 100%;
+  }
+
+  .barRow {
+    grid-template-columns: 26px minmax(0, 1fr) 34px;
+  }
+
+  .card {
+    padding: 20px 0 16px;
+  }
+
+  .reviewer {
+    flex-wrap: wrap;
+  }
+
+  .cardFoot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rating > button,
+  .rating > a {
+    width: 100%;
+    min-width: 0 !important;
+  }
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.moreCount {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+/* The visitor's own review */
+.youTag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--bg-secondary-default);
+  color: var(--gold-800);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  vertical-align: 1px;
+}

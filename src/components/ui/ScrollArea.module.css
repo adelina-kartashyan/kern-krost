@@ -1,0 +1,100 @@
+.root {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Native bar hidden; scrolling stays native */
+.viewport {
+  scrollbar-width: none;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.y > .viewport {
+  overflow-y: auto;
+}
+
+.x > .viewport {
+  overflow-x: auto;
+}
+
+/* Room for the handle so it never sits on content */
+.y.scrollable > .viewport {
+  padding-right: 14px;
+}
+
+.x.scrollable > .viewport {
+  padding-bottom: 14px;
+}
+
+.track {
+  position: absolute;
+  z-index: 2;
+}
+
+.y > .track {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+}
+
+.x > .track {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+}
+
+/* The handle: a tan pill with fully round ends */
+.thumb {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--scroll-thumb, #d4b583);
+  cursor: grab;
+  touch-action: none;
+  transition:
+    background-color 140ms ease,
+    width 140ms ease,
+    height 140ms ease;
+}
+
+.y .thumb {
+  top: 0;
+  right: 3px;
+  width: 6px;
+}
+
+.x .thumb {
+  bottom: 3px;
+  left: 0;
+  height: 6px;
+}
+
+.track:hover .thumb,
+.dragging .thumb {
+  background: var(--scroll-thumb-hover, #b58633);
+}
+
+.y .track:hover .thumb,
+.y.dragging .thumb {
+  width: 8px;
+  right: 2px;
+}
+
+.x .track:hover .thumb,
+.x.dragging .thumb {
+  height: 8px;
+  bottom: 2px;
+}
+
+.dragging .thumb {
+  cursor: grabbing;
+}
+
+.dragging {
+  user-select: none;
+}

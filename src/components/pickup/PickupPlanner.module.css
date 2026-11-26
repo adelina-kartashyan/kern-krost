@@ -1,0 +1,63 @@
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--gap-32);
+  align-items: start;
+  padding: var(--padding-40);
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-24);
+  background: var(--cream-100);
+}
+
+.picker {
+  min-width: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--padding-24);
+  border-radius: var(--corner-radius-16);
+  background: var(--bg-secondary-default);
+}
+
+.side .label {
+  color: var(--text-quaternary);
+  line-height: 26px; /* Figma Pickup step card label 16/26 bold, caps */
+  letter-spacing: 0.06em;
+}
+
+.choice {
+  color: var(--text-primary);
+}
+
+.text {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .planner {
+    padding: 16px;
+  }
+
+  /* Figma Pickup step card · Phone: text 16/26, button Xmedium (52 tall, 16/20) */
+  .side .text {
+    font-size: var(--font-size-label-md);
+    line-height: 26px;
+  }
+
+  .side .sideBtn {
+    min-height: 52px;
+    padding-block: 0;
+    font-size: var(--font-size-label-md);
+    line-height: var(--line-height-label-md);
+  }
+}

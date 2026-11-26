@@ -1,0 +1,147 @@
+/* Text styles — one class per Figma text style. */
+
+.t-heading-h1 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-heading-h1);
+  line-height: var(--line-height-heading-h1);
+}
+.t-heading-h2 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-h2);
+  line-height: var(--line-height-heading-h2);
+}
+.t-heading-h3 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-h3);
+  line-height: var(--line-height-heading-h2);
+}
+.t-heading-h4 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-h4);
+  line-height: var(--line-height-heading-h3);
+}
+.t-heading-h5 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-h5);
+  line-height: var(--line-height-heading-h4);
+}
+.t-heading-h6 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-h6);
+  line-height: var(--line-height-heading-h5);
+}
+
+.t-heading-h7 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-heading-h7);
+  line-height: var(--line-height-heading-h6);
+}
+.t-heading-h8 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-heading-h8);
+  line-height: var(--line-height-heading-h6);
+}
+
+.t-body-xlg {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+.t-body-xmd {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-xmd);
+  line-height: var(--line-height-body-xmd);
+}
+.t-body-md {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+.t-body-sm {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+.t-body-xsm {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-xsm);
+  line-height: var(--line-height-body-xsm);
+}
+.t-body-xxsm {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-xxsm);
+  line-height: var(--line-height-body-xxsm);
+}
+.t-body-xsm-italic {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-style: italic;
+  font-size: var(--font-size-body-xsm);
+  line-height: var(--line-height-body-xsm);
+}
+
+.t-nav-xmd {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-body-xmd);
+  line-height: var(--line-height-body-xmd);
+}
+
+.t-label-lg-caps {
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-label-lg);
+  line-height: var(--line-height-label-lg);
+  text-transform: uppercase;
+}
+.t-label-xmd {
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-label-xmd);
+  line-height: var(--line-height-label-xmd);
+}
+.t-label-md {
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-label-md);
+  line-height: var(--line-height-label-md);
+}
+.t-label-md-bold {
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-label-md);
+  line-height: var(--line-height-label-md);
+}
+.t-label-sm {
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+}
+
+.t-numeric-xxlg {
+  font-family: var(--font-family-numeric);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-numeric-xl);
+  line-height: var(--line-height-numeric-xl);
+}
+.t-numeric-sm {
+  font-family: var(--font-family-numeric);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-numeric-sm);
+  line-height: var(--line-height-numeric-sm);
+}

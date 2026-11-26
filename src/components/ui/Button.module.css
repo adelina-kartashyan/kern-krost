@@ -1,0 +1,216 @@
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  max-width: 100%; /* Figma min-widths never push a button past its container */
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-12);
+  border: 1px solid transparent;
+  border-radius: var(--corner-radius-48);
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-label-xmd);
+  line-height: var(--line-height-label-xmd);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Types without a Figma Disabled state just fade */
+.subscribe:disabled,
+.wishlist:disabled {
+  opacity: 0.55;
+}
+
+.label {
+  display: inline-block;
+}
+
+/* ----- Sizes ----- */
+.large {
+  padding: var(--padding-20) var(--padding-36);
+}
+.medium {
+  padding: var(--padding-14) 28px;
+}
+.small {
+  gap: var(--gap-4);
+  padding: var(--padding-6) var(--padding-12);
+  border-radius: var(--corner-radius-10);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+}
+
+.iconOnly.large {
+  padding: var(--padding-20);
+}
+.iconOnly.medium {
+  padding: var(--padding-14);
+  border-radius: var(--corner-radius-32);
+}
+
+/* Shadows only on large buttons (the main calls to action in page sections).
+   Medium and small buttons live inside cards, forms and dialogs (write a review,
+   cancel, save, edit…) and stay flat; they still get the press scale and darken. */
+.button.medium,
+.button.small {
+  --press-shadow: none;
+  box-shadow: none;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ----- Variants ----- */
+.primary {
+  background: var(--button-primary-strong-bg-default);
+  color: var(--button-primary-strong-text-default);
+}
+.primary:hover:not(:disabled) {
+  /* Figma Button · Primary-simple hover: accent gold, cream text */
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--text-inverse);
+}
+/* Figma Button · Primary-simple · Dark pressed: BG/primary/bold/pressed (Brown/1100) */
+.primary:active:not(:disabled) {
+  background: #3a2210;
+  color: var(--text-inverse);
+}
+
+.accent {
+  background: var(--button-primary-subtle-bg-default);
+  border-color: var(--button-primary-subtle-border-default);
+  color: var(--text-inverse); /* Figma Button · Accent: text on primary (cream) */
+}
+.accent:hover {
+  /* Figma Button · Accent hover: dark brown, cream text */
+  background: var(--button-primary-strong-bg-default);
+  border-color: var(--text-secondary);
+}
+.accent:active {
+  background: var(--button-primary-strong-bg-default);
+  border-color: var(--button-primary-strong-bg-default);
+}
+/* Figma Button · Accent · Disabled: muted grey fill, border and text, no shadow (not just faded) */
+.accent:disabled,
+.accent:disabled:hover,
+.accent:disabled:active {
+  background: var(--button-primary-subtle-bg-disabled);
+  border-color: var(--button-primary-subtle-border-disabled);
+  color: var(--button-primary-subtle-text-disabled);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.accent:disabled svg {
+  color: var(--button-primary-subtle-icon-disabled);
+}
+
+/* Figma Disabled states: Primary-simple · Dark, Secondary · Light, Tertiary · Transparent */
+.primary:disabled {
+  background: var(--button-primary-strong-bg-disabled);
+  border-color: transparent;
+  color: var(--button-text-disabled);
+}
+.secondary:disabled {
+  background: var(--button-secondary-bg-disabled);
+  border-color: var(--button-secondary-border-disabled);
+  color: var(--button-text-disabled);
+}
+.tertiary:disabled {
+  background: var(--button-tertiary-bg-disabled);
+  border-color: var(--button-tertiary-border-disabled);
+  color: var(--button-text-disabled);
+}
+.primary:disabled svg,
+.secondary:disabled svg,
+.tertiary:disabled svg {
+  color: var(--button-text-disabled);
+}
+
+.secondary {
+  background: var(--button-secondary-bg-default);
+  border-color: var(--button-secondary-border-default);
+  color: var(--button-secondary-text-default);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--button-secondary-bg-hover);
+}
+
+.subscribe {
+  background: var(--button-subscribe-bg-default);
+  border-color: var(--button-subscribe-border-default);
+  color: var(--button-subscribe-text-default);
+}
+.subscribe:hover {
+  background: #f0ae33;
+}
+
+.tertiary {
+  background: var(--button-tertiary-subtle-bg-default);
+  border-color: var(--button-tertiary-subtle-border-default);
+  color: var(--button-secondary-text-default);
+}
+.tertiary:hover:not(:disabled),
+.tertiary[aria-pressed="true"] {
+  background: var(--button-tertiary-subtle-bg-pressed);
+  border-color: var(--button-tertiary-subtle-border-pressed);
+}
+
+/* Figma Button · Type=Wishlist: cream with brown border; gold on hover, dark brown when pressed */
+.wishlist {
+  background: var(--button-wishlist-bg-default);
+  border-color: var(--button-wishlist-border-default);
+  color: var(--button-wishlist-text-default);
+}
+.wishlist:hover {
+  background: var(--button-wishlist-bg-hover);
+  border-color: var(--button-wishlist-border-hover);
+  color: var(--button-wishlist-text-hover);
+}
+.wishlist:active {
+  background: var(--button-wishlist-bg-pressed);
+  border-color: var(--button-wishlist-border-hover);
+  color: var(--button-wishlist-text-hover);
+}
+
+/* IconBadge inside the primary CTA */
+.iconBadge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-6);
+  border-radius: var(--corner-radius-56);
+  background: var(--iconbadge-bg-primary-subtle);
+  color: var(--iconbadge-icon-on-primary);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+/* The button turns gold on hover, so the badge flips to dark (Figma IconBadge · Dark) */
+.primary:hover .iconBadge {
+  background: var(--button-primary-strong-bg-default);
+  color: var(--text-inverse);
+}
+
+@media (max-width: 767px) {
+  .large {
+    padding: 16px var(--padding-24);
+  }
+
+  .button:not(.small) {
+    min-height: 48px;
+  }
+
+  .iconOnly.large {
+    padding: 14px;
+  }
+}

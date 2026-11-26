@@ -1,0 +1,204 @@
+.muted {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.muted a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px 20px;
+  border: 1px dashed var(--border-base-subtle);
+  border-radius: var(--corner-radius-16);
+  background: var(--cream-100);
+  color: var(--text-primary);
+}
+
+.prompt p {
+  margin: 0;
+}
+
+.mine {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: var(--corner-radius-16);
+  background: var(--cream-100);
+}
+
+.mineLabel {
+  margin: 0;
+  color: var(--gold-800);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.actions,
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.confirm {
+  color: var(--text-primary);
+}
+
+.actionBtn {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--border-base-default);
+  border-radius: 999px;
+  background: var(--bg-surface-base);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.actionBtn:hover {
+  background: var(--bg-secondary-default);
+}
+
+.linkBtn {
+  min-height: 36px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  /* Figma “Link button”: medium weight, underline in the text colour */
+  font-weight: var(--font-weight-medium);
+  text-decoration-thickness: 0.095em;
+  text-underline-offset: 0.155em;
+  text-decoration-color: currentColor;
+}
+
+.dangerBtn {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #8f2a1c;
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: var(--corner-radius-16);
+  background: var(--cream-100);
+  color: var(--text-primary);
+}
+
+.form p {
+  margin: 0;
+}
+
+.starsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--border-base-subtle);
+  transition:
+    color 120ms ease,
+    transform 120ms ease;
+}
+
+.star:hover {
+  transform: scale(1.1);
+}
+
+.star:focus-visible {
+  outline: 2px solid var(--button-subscribe-bg-default);
+  outline-offset: 1px;
+}
+
+.starOn {
+  color: var(--button-subscribe-bg-default, #e9a01b);
+}
+
+.word {
+  color: var(--text-secondary);
+}
+
+.label {
+  margin-top: 4px;
+  color: var(--text-primary);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: var(--input-radius);
+  background: var(--bg-surface-base);
+  color: var(--text-primary);
+  resize: vertical;
+}
+
+.textarea:focus {
+  border-color: var(--button-subscribe-bg-default);
+  box-shadow: 0 0 0 4px var(--input-focus-ring);
+  outline: none;
+}
+
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.formButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.error {
+  margin: 0;
+  color: #b3261e;
+}
+
+@media (max-width: 767px) {
+  .prompt > a,
+  .prompt > button {
+    width: 100%;
+  }
+
+  .formButtons {
+    width: 100%;
+  }
+
+  .formButtons > * {
+    flex: 1;
+  }
+}

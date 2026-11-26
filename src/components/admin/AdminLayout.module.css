@@ -1,0 +1,666 @@
+/* Bakery view layout: the shell, sidebar, tablet icon rail, phone top bar and tab bar,
+   screen headers, segmented controls, toasts and the demo menu. */
+/* Bakery view (/admin): a denser "tool" layout in the shop's colours.
+   Brown sidebar, cream work surface, gold kept for the one action that matters. */
+.loading {
+  min-height: 100vh;
+  background: var(--bg-surface-base);
+}
+
+/* ---------- Shell ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(to right, var(--button-primary-strong-bg-default) 248px, var(--bg-surface-base) 248px);
+  color: var(--text-primary);
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 24px 16px;
+  background: var(--button-primary-strong-bg-default);
+  color: var(--text-inverse);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.brand img {
+  flex: none;
+}
+
+.brand > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand > span > span {
+  opacity: 0.75;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: var(--text-inverse);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 140ms ease;
+}
+
+.navItem:hover {
+  background: rgba(249, 242, 228, 0.1);
+}
+
+.navItem[aria-current="page"] {
+  background: var(--bg-surface-base);
+  color: var(--text-primary);
+}
+
+.navItem[aria-current="page"] svg {
+  color: var(--bg-primary-bold-default); /* dark primary bold, desktop and tablet */
+}
+
+.sideFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 8px 0;
+  border-top: 1px solid rgba(249, 242, 228, 0.18);
+}
+
+.meText {
+  display: flex;
+  flex-direction: column;
+}
+
+.meText > span {
+  opacity: 0.75;
+}
+
+.sideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  color: var(--text-inverse);
+  opacity: 0.85;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sideLink:hover {
+  opacity: 1;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.head h1 {
+  margin: 0;
+}
+
+.head p {
+  margin: 0;
+}
+
+.headTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 999px;
+  background: var(--cream-100);
+}
+
+.segmented button {
+  min-height: 36px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--button-primary-strong-bg-default);
+  color: var(--text-inverse);
+}
+
+/* Switch */
+.switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--switch-off-bg); /* Figma Switch · Off: Cream/700 */
+  transition: background-color 160ms ease;
+}
+
+.switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--switch-knob); /* Figma Switch knob: white, no shadow */
+  transition: transform 160ms ease;
+}
+
+.switch[aria-checked="true"] {
+  background: var(--button-primary-subtle-bg-default); /* Figma BAKERY VIEW/switch/on/bg → BG/primary/subtle/subtle (gold) */
+}
+
+.switch[aria-checked="true"] span {
+  transform: translateX(20px);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--button-subscribe-bg-default);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .brand > span {
+    display: none;
+  }
+
+  .side .nav {
+    display: none;
+  }
+
+  .sideFoot .sideLink:last-child {
+    display: none;
+  }
+
+  .alertText {
+    display: none;
+  }
+}
+
+@media print {
+  .shell {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .side {
+    display: none !important;
+  }
+
+  .demo {
+    display: none !important;
+  }
+
+  .tabBar {
+    display: none !important;
+  }
+
+  .headTools {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+    background: #fff;
+  }
+}
+
+/* Sidebar extras */
+.navBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--text-inverse);
+  font-size: 13px;
+}
+
+.alertToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  color: var(--text-inverse);
+}
+
+.alertToggle[aria-pressed="false"] {
+  opacity: 0.6;
+}
+
+.alertToggle[aria-pressed="false"] svg {
+  text-decoration: line-through;
+}
+
+/* Phone tab bar (shown only ≤767px) */
+.tabBar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 2px;
+  border-radius: 14px;
+  color: var(--text-inverse);
+  opacity: 0.75;
+}
+
+.tab[aria-current="page"] {
+  background: rgba(249, 242, 228, 0.12);
+  opacity: 1;
+}
+
+.tab[aria-current="page"] svg {
+  color: var(--button-primary-subtle-bg-default);
+}
+
+.tabIcon {
+  position: relative;
+  display: inline-flex;
+}
+
+.tabDot {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--text-inverse);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 767px) {
+  .tabBar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--button-primary-strong-bg-default);
+    box-shadow: 0 -6px 20px rgba(77, 46, 21, 0.18);
+  }
+}
+
+/* Scrollbars on the brown sidebar / top bar */
+.side ::-webkit-scrollbar-thumb {
+  background: rgba(249, 242, 228, 0.35) padding-box;
+}
+
+@supports (-moz-appearance: none) {
+  .side {
+    scrollbar-color: rgba(249, 242, 228, 0.35) transparent;
+  }
+
+  .side * {
+    scrollbar-color: rgba(249, 242, 228, 0.35) transparent;
+  }
+}
+
+/* Desktop / tablet: lift the Demo pill above the bread editor's Save / Cancel bar */
+@media (min-width: 768px) {
+  :global(body[data-admin-editing]) .demo {
+    bottom: 96px;
+  }
+}
+
+/* ---------- Demo pill + menu ---------- */
+.demo {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.demoPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 14px;
+  border: 1px solid var(--border-base-default);
+  border-radius: 999px;
+  background: var(--cream-100);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(77, 46, 21, 0.18);
+  transition: transform 100ms ease, background-color 140ms ease;
+}
+
+.demoPill:hover {
+  background: var(--bg-secondary-default);
+}
+
+.demoPill[aria-expanded="true"] {
+  background: var(--bg-secondary-default);
+}
+
+.demoPill:active {
+  transform: scale(0.97);
+}
+
+.demoSpark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--button-primary-subtle-bg-default);
+  box-shadow: 0 0 0 3px rgba(211, 143, 19, 0.2);
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+.demoMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 20px;
+  background: var(--cream-100);
+  box-shadow: 0 16px 40px rgba(77, 46, 21, 0.22);
+  transform-origin: bottom right;
+  animation: menuIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demoNote {
+  margin: 0;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--border-base-mild);
+  color: var(--text-secondary);
+}
+
+.demoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.demoItem span {
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-regular);
+}
+
+.demoItem:hover {
+  background: var(--bg-secondary-default);
+  outline: none;
+}
+
+.demoItem:focus-visible {
+  background: var(--bg-secondary-default);
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  .demo {
+    right: 12px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  .demoPill {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+
+  /* Content → bread editor: lift the pill above its Save / Cancel bar */
+  :global(body[data-admin-editing]) .demo {
+    bottom: calc(220px + env(safe-area-inset-bottom));
+  }
+
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    background: var(--bg-surface-base);
+  }
+
+  .side {
+    position: sticky;
+    z-index: 5;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    height: auto;
+    padding: 10px 16px;
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  .nav {
+    order: 3;
+    flex-direction: row;
+    flex: 1 1 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+  }
+
+  .navItem {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  .sideFoot {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .sideFoot .meText {
+    display: none;
+  }
+
+  .sideFoot .sideLink {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .shell {
+    grid-template-columns: 84px minmax(0, 1fr);
+    background: linear-gradient(to right, var(--button-primary-strong-bg-default) 84px, var(--bg-surface-base) 84px);
+  }
+
+  .side {
+    align-items: center;
+    gap: 20px;
+    padding: 20px 10px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .navItem > span:not(.navBadge) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .meText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .alertText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sideLink {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .nav {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .navItem {
+    position: relative;
+    justify-content: center;
+    width: 56px;
+    min-height: 52px;
+    padding: 0;
+  }
+
+  .navBadge {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .sideFoot {
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0 0;
+  }
+
+  .alertToggle {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .alertToggle:hover {
+    background: rgba(249, 242, 228, 0.1);
+  }
+
+  .railBack {
+    display: grid !important;
+  }
+}
+
+/* Back-to-shop icon, only in the rail */
+.railBack {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text-inverse);
+}
+
+.railBack:hover {
+  background: rgba(249, 242, 228, 0.1);
+}
+
+@media (max-width: 767px) {
+  .sideFoot .railBack {
+    display: grid;
+  }
+
+  .alertToggle {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+}

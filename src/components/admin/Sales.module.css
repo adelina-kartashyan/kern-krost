@@ -1,0 +1,208 @@
+/* Sales: KPIs, the comparison chart and best sellers. */
+.panelSub {
+  margin-top: 8px !important;
+}
+
+.salesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
+}
+
+.plain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 120px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Chart */
+.chart {
+  margin: 28px 0 0; /* room between the panel heading and the top value line */
+}
+
+.chartPlot {
+  position: relative;
+  margin-left: 44px;
+}
+
+.gridLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border-base-mild);
+  color: var(--text-tertiary);
+}
+
+.gridLine span {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.barRow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.barHit {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.barHit:focus-visible {
+  outline: 2px solid var(--button-subscribe-bg-default);
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--button-primary-strong-bg-default);
+  color: var(--text-inverse);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.barLabels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 6px 0 0 44px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.todayLabel {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 1023px) {
+  .salesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .bars li {
+    grid-template-columns: 96px 1fr 40px;
+  }
+}
+
+.tip2 span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tip2 i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: min(56px, 80%);
+  height: 100%;
+}
+
+.bar2 {
+  display: block;
+  flex: 1;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  transition: opacity 140ms ease;
+}
+
+.barEmpty {
+  height: 0 !important;
+}
+
+.barRow:hover .barHit:not(.barHitOn) .bar2 {
+  opacity: 0.45;
+}
+
+.tip2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  text-align: left;
+  z-index: 5;
+}
+
+.tip2 i {
+  box-shadow: 0 0 0 1px rgba(249, 242, 228, 0.6);
+}
+
+.tipDelta {
+  color: #f2c97a;
+  font-weight: var(--font-weight-semibold);
+}
+
+.barHit:first-child .tip2 {
+  left: 0;
+  transform: none;
+}
+
+.barHit:last-child .tip2 {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+/* "So far" bars: hatched and outlined, so an unfinished day or week doesn't read as a bad one */
+.barPartial {
+  background: repeating-linear-gradient(135deg, #8a4a12 0 3px, rgba(138, 74, 18, 0.28) 3px 7px) !important;
+  outline: 1.5px dashed #8a4a12;
+  outline-offset: -1.5px;
+}
+
+.swatchPartial {
+  background: repeating-linear-gradient(135deg, #8a4a12 0 3px, rgba(138, 74, 18, 0.28) 3px 7px) !important;
+  outline: 1.5px dashed #8a4a12;
+  outline-offset: -1.5px;
+}
+
+.soFar {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.2;
+}

@@ -1,0 +1,768 @@
+/* Drawer shell mirrors the cart drawer */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 300ms;
+}
+
+.open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(77, 46, 21, 0.45);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.open .backdrop {
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  height: 100%;
+  background: var(--bg-surface-base);
+  color: var(--text-secondary);
+  box-shadow: -12px 0 40px rgba(77, 46, 21, 0.18);
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+}
+
+.open .panel {
+  transform: translateX(0);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-16);
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--border-base-mild);
+}
+
+.headText {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-12);
+}
+
+.badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--brown-1000);
+}
+
+/* Baker helper in the drawer header, framed like the “Help me choose” pill */
+.badgeArt {
+  display: block;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: auto;
+  height: 66px;
+  margin-top: -2px;
+}
+
+.sub {
+  color: var(--text-tertiary);
+}
+
+.close {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--button-secondary-border-default);
+  border-radius: 50%;
+  background: var(--button-secondary-bg-default);
+  color: var(--text-secondary);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.close:hover {
+  background: var(--button-secondary-bg-hover);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap-20);
+  padding: 24px 32px 32px;
+  overflow-y: auto;
+}
+
+/* ----- Ask ----- */
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 20px;
+  border: 2px solid var(--input-subscribe-border);
+  border-radius: 40px;
+  background: var(--bg-surface-base);
+  transition: border-color 140ms ease;
+}
+
+.ask:focus-within {
+  border-color: var(--button-primary-subtle-bg-default);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.input::placeholder {
+  color: var(--text-quaternary);
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--button-primary-strong-bg-default);
+  color: var(--button-primary-strong-text-default);
+  transition:
+    background-color 140ms ease,
+    opacity 140ms ease,
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.send:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.send:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: -6px;
+}
+
+.example {
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-base-mild);
+  text-underline-offset: 3px;
+  transition:
+    background-color 140ms ease,
+    text-decoration-color 140ms ease;
+}
+
+.example:hover {
+  background: var(--bg-secondary-default);
+  text-decoration-color: currentColor;
+}
+
+.heard {
+  margin-top: -6px;
+  color: var(--text-tertiary);
+}
+
+.heard strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ----- Chips ----- */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-16);
+}
+
+.refine {
+  padding-top: var(--padding-20);
+  border-top: 1px solid var(--border-base-mild);
+}
+
+.refineTitle {
+  color: var(--text-primary);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.groupTitle {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-tertiary);
+}
+
+.examples .groupTitle {
+  margin: 0 2px 0 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 20px;
+  background: rgba(255, 233, 197, 0.2);
+  color: var(--text-primary);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease,
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chip:hover {
+  background: var(--bg-secondary-default);
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-surface-base);
+}
+
+/* ----- Results ----- */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-12);
+  padding-top: var(--padding-20);
+  border-top: 1px solid var(--border-base-mild);
+}
+
+.resultsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-primary);
+}
+
+.reset {
+  color: var(--text-tertiary);
+  text-decoration: underline;
+  /* Figma “Link button”: medium weight, underline in the text colour */
+  font-weight: var(--font-weight-medium);
+  text-decoration-thickness: 0.095em;
+  text-underline-offset: 0.155em;
+  text-decoration-color: currentColor;
+}
+
+.reset:hover {
+  color: var(--text-primary);
+}
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 120px;
+  color: var(--text-tertiary);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--button-primary-subtle-bg-default);
+  animation: dot 900ms ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-12);
+}
+
+/* Figma “Pick · bread” · Size=Default: photo left, copy right */
+.pick {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: var(--corner-radius-16);
+  background: var(--cream-100);
+  animation: pick-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pick-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Photo placeholder: photo bg, radius 12, no border */
+.pickPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--corner-radius-12);
+  background: var(--photo-bg);
+}
+
+.pickImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pickBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pickHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Name: Body/XSM/Semibold 16/26 · Price: Label/MD/Medium 16/20 in Text/brand */
+.pickName {
+  color: var(--text-primary);
+  line-height: 26px;
+}
+
+.pickPrice {
+  color: var(--price-value);
+  font-weight: var(--font-weight-medium);
+}
+
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reasons li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--text-secondary);
+}
+
+.reasons li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--status-success-text-strong);
+  font-weight: 700;
+}
+
+/* Meta row: descriptor 14/18 regular (Text/secondary), then ★ 14 + rating 12/18 medium (Rating/text primary) */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.metaText {
+  color: var(--text-secondary);
+}
+
+.metaRating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--rating-text-primary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--font-weight-medium);
+}
+
+.metaRating svg {
+  color: var(--rating-icon-star-filled);
+}
+
+/* Stock note: 14/18 medium, Text/danger-link */
+.warning {
+  color: #a3361a;
+  line-height: 18px;
+  font-weight: var(--font-weight-medium);
+}
+
+.pickActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+/* Add to order = Button Accent · Icon=Left · Small: 32 tall, cart 16, label 16/20 medium in cream */
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--button-primary-subtle-border-default);
+  border-radius: var(--corner-radius-48);
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--text-inverse);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: var(--font-weight-medium);
+  box-shadow: 0 4px 12px rgba(234, 202, 146, 0.62);
+  white-space: nowrap;
+}
+
+.add svg {
+  width: 16px;
+  height: 16px;
+}
+
+.add:hover:not(:disabled) {
+  background: var(--button-primary-strong-bg-default);
+  color: var(--button-primary-strong-text-default);
+}
+
+.add:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* View bread = Button Ghost · Icon=Right · Small: 32 tall, label 14/20 semibold, arrow 16 */
+.view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 32px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.view:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note {
+  padding: 10px 14px;
+  border-radius: var(--corner-radius-16);
+  background: var(--bg-secondary-default);
+  color: var(--text-secondary);
+}
+
+.foot {
+  padding: 14px 32px;
+  border-top: 1px solid var(--border-base-mild);
+  color: var(--text-tertiary);
+}
+
+/* ----- Trigger button (filled pill) ----- */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 66px; /* Figma "Help me choose pill": 66 tall, 14/22 padding */
+  padding: 6px 22px 6px 6px; /* 52 badge + 6 + 1px border = 66 tall */
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 33px;
+  background: var(--bg-secondary-default);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-button-sm);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.triggerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--brown-1000);
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+/* Baker helper illustration inside the 52px badge */
+.triggerArt {
+  display: block;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: auto;
+  height: 66px; /* zoomed in: hat, face and a bit of neck fill the circle */
+  margin-top: -2px;
+}
+
+.trigger:hover {
+  border-color: var(--border-base-default);
+  background: #ffdca6;
+}
+
+.trigger:hover .triggerBadge,
+.banner:hover .bannerBadge {
+  transform: rotate(-14deg) scale(1.1);
+}
+
+.trigger:active {
+  transform: scale(0.97);
+}
+
+/* ----- Shop banner (Figma “Help banner”) ----- */
+/* Wide: one row — baker badge + copy, then the dark “Help me choose” button */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--border-base-default);
+  border-radius: var(--corner-radius-16);
+  background: var(--bg-secondary-default);
+}
+
+.bannerTop {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* IconBadge: 52px accent circle with the baker helper */
+.bannerBadge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--button-primary-subtle-bg-default);
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bannerArt {
+  display: block;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 57px;
+}
+
+.bannerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Title 20/28 medium · line 16/26 regular */
+.bannerTitle {
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: var(--font-weight-medium);
+}
+
+.bannerSub {
+  color: var(--text-secondary);
+}
+
+/* Button Primary-simple · Medium: 44 tall, label 16/20 medium in cream, soft shadow */
+.bannerBtn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--corner-radius-48);
+  background: var(--button-primary-strong-bg-default);
+  color: var(--button-primary-strong-text-default);
+  font-weight: var(--font-weight-medium);
+  box-shadow: 0 7px 14.4px rgba(234, 202, 146, 0.62);
+}
+
+.bannerBtn:hover {
+  /* Same as every primary button: accent gold on hover, cream text */
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--text-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick {
+    animation: none;
+  }
+}
+
+/* ----- Phones: sheet from the bottom, compact banner ----- */
+@media (max-width: 767px) {
+  .panel {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 92dvh;
+    border-radius: var(--corner-radius-24) var(--corner-radius-24) 0 0;
+    box-shadow: 0 -12px 40px rgba(77, 46, 21, 0.18);
+    transform: translateY(100%);
+  }
+
+  .open .panel {
+    transform: translateY(0);
+  }
+
+  .head {
+    padding: 16px 20px 14px;
+  }
+
+  .sub {
+    display: none;
+  }
+
+  .body {
+    gap: var(--gap-16);
+    padding: 16px 20px 24px;
+  }
+
+  .input {
+    font-size: 16px; /* no iOS zoom */
+  }
+
+  .chip {
+    min-height: 40px;
+  }
+
+  /* Figma “Pick · bread” · Size=Small (phone): photo on top, ★ rating before the descriptor,
+     full-width 64px Add to order, full-width View bread under it */
+  .pick {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pickPhoto {
+    width: 100%;
+    height: 123px;
+  }
+
+  .meta {
+    gap: 6px;
+  }
+
+  .metaRating {
+    order: -1;
+  }
+
+  .pickActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add {
+    gap: 12px;
+    min-height: 64px;
+  }
+
+  .add svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .foot {
+    padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+  }
+
+  /* Help banner · Stacked: badge + copy on top, full-width button underneath */
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bannerTop {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bannerBtn {
+    width: 100%;
+  }
+}

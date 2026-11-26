@@ -1,0 +1,216 @@
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-48);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-24);
+  padding: var(--padding-20) var(--padding-24);
+  border: 1px solid var(--border-base-subtle);
+  border-radius: var(--corner-radius-24);
+  background: var(--bg-secondary-default);
+}
+
+.summary {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary strong {
+  color: var(--text-primary);
+  line-height: 26px; /* Figma Wishlist summary bar · Count: Body/XSM/Semibold 16/26 */
+}
+
+.muted {
+  color: var(--text-tertiary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--gap-12);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-32);
+  margin-top: calc(-1 * var(--gap-48));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.note {
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.placeholder {
+  min-height: 480px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-16);
+  margin-top: calc(-1 * var(--gap-48));
+  padding: var(--padding-56) var(--padding-24);
+  border: 1px dashed var(--border-base-subtle);
+  border-radius: var(--corner-radius-36);
+  text-align: center;
+}
+
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--gap-8);
+  border-radius: 50%;
+  background: var(--bg-secondary-default);
+  color: var(--text-tertiary);
+}
+
+.emptyTitle {
+  color: var(--text-primary);
+}
+
+.emptyText {
+  max-width: 420px;
+  margin-bottom: var(--gap-16);
+  color: var(--text-secondary);
+}
+
+/* Page title (Figma ↺ Page title stand-in): eyebrow 16/26 */
+.head header > p:first-child {
+  line-height: 26px;
+}
+
+/* Bar buttons (Figma Button · Size=Xmedium): 52 tall, label medium 20/22 */
+.barBtn[class] {
+  height: 52px;
+  min-height: 52px;
+  padding-block: 0;
+  font-size: 20px; /* Figma keeps the 20/22 label on every breakpoint */
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+}
+
+.barBtn[class]:not(.addAll) {
+  padding-inline: 22px;
+}
+
+/* Add all to order (Figma Primary-simple · Icon=Left · Xmedium): 228 wide with the large-button shadow */
+.addAll[class] {
+  min-width: 228px;
+  padding-inline: 12px;
+  box-shadow: 0 7px 14.4px rgba(234, 202, 146, 0.62);
+}
+
+/* Browse bread (Figma Primary-simple · Large · no icon): 211 × 62 */
+.browse[class] {
+  width: 211px;
+  height: 62px;
+  min-height: 62px;
+  padding-block: 0;
+  padding-inline: 12px;
+  font-size: 20px;
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Tablet: 96 above the page title (shared pages use 112) */
+  .page {
+    margin-top: 96px;
+  }
+
+  /* Figma Page title · Tablet: 64/64 */
+  .head h1 {
+    font-size: 64px;
+    line-height: 64px;
+  }
+
+  .emptyTitle {
+    line-height: 48px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+
+  .list,
+  .empty {
+    margin-top: 0;
+  }
+
+  .empty {
+    padding: 36px 20px;
+  }
+
+  /* Figma Page title · Phone: title 36/48, subtitle 18/27 */
+  .head h1 {
+    line-height: 48px;
+  }
+
+  .head h1 + * {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  /* Figma Wishlist summary bar · Phone: details 18/27, count 16/20 */
+  .summary {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .summary strong {
+    line-height: 20px;
+  }
+
+  .actions > .barBtn[class] {
+    width: 100%;
+  }
+
+  /* Figma Wishlist empty state · Phone: title 24/32 semibold (700), text 18/27 */
+  .emptyText {
+    font-size: 18px;
+    line-height: 27px;
+  }
+}

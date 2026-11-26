@@ -1,0 +1,189 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-32);
+}
+
+.process {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 59px;
+  width: min(1114px, 100%);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-24);
+  width: 160px;
+  text-align: center;
+}
+
+.stepIcon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 114px;
+  height: 114px;
+  border: 1px solid var(--gold-300);
+  border-radius: var(--corner-radius-36);
+  background: var(--bg-surface-base);
+  color: var(--text-primary);
+  filter: drop-shadow(2px 2px 2.85px var(--shadow-elevation-subtle));
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.step:hover .stepIcon {
+  transform: translateY(-4px);
+  background: var(--bg-secondary-default);
+}
+
+
+/* ----- Live "right now" ----- */
+.liveNow {
+  display: block;
+  min-height: 24px;
+  margin-top: -28px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.liveNow strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.liveDot {
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  width: 9px;
+  height: 9px;
+  margin-right: 12px; /* clear of the 6px glow */
+  border-radius: 50%;
+  background: #d9771b;
+  animation: live-pulse 2.4s ease-out infinite;
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 27, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(217, 119, 27, 0);
+  }
+}
+
+.stepNow .stepIcon {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--cream-300);
+  transform: translateY(-4px);
+}
+
+.stepNow .stepLabel {
+  font-weight: var(--font-weight-semibold);
+}
+
+.nowPill {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: #d9771b;
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--bg-surface-base);
+}
+
+.stepLabel {
+  color: var(--text-primary);
+}
+
+.stepTime {
+  margin-top: -16px;
+  color: var(--text-quaternary);
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-32);
+}
+
+.process {
+  scroll-margin-top: 220px;
+}
+
+/* Tablet: “A day in the bakery” as 2 rows of 3 steps */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    column-gap: 24px;
+    row-gap: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .process {
+    gap: var(--gap-32);
+  }
+
+  /* Day steps on phone: 3 rows of 2, icon above label + time */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    column-gap: 16px;
+    row-gap: 32px;
+  }
+
+  .step {
+    gap: var(--gap-12);
+    width: 100%;
+  }
+
+  .stepIcon {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--corner-radius-24);
+  }
+
+  .stepIcon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .stepTime {
+    margin-top: -4px;
+  }
+
+  .liveNow {
+    margin-top: -12px;
+  }
+
+  .stepNow .stepIcon {
+    transform: none;
+  }
+
+  .nowPill {
+    top: -8px;
+    right: -14px;
+  }
+}

@@ -1,0 +1,772 @@
+/* Bakery view: shared styles used by several screens: panels, tables, buttons,
+   switches, tooltips and form controls. Each screen has its own file next to it. */
+.muted {
+  color: var(--text-tertiary);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-secondary-default);
+  color: var(--text-primary);
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 20px 32px 48px;
+}
+
+/* ---------- Screen ---------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.toolSelect {
+  min-width: 200px;
+}
+
+/* Buttons local to the tool (smaller than the shop's) */
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: transform 100ms ease, background-color 140ms ease;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: transform 100ms ease, background-color 140ms ease;
+}
+
+.dangerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: transform 100ms ease, background-color 140ms ease;
+}
+
+.primaryBtn {
+  background: var(--button-primary-subtle-bg-default);
+  color: var(--button-primary-subtle-text-default);
+}
+
+.primaryBtn:hover {
+  background: var(--gold-800);
+  color: var(--text-inverse); /* Text/onPrimary in Figma */
+}
+
+.secondaryBtn {
+  border: 1px solid var(--border-base-default);
+  background: var(--cream-100);
+  color: var(--text-primary);
+}
+
+.secondaryBtn:hover {
+  background: var(--bg-secondary-default);
+}
+
+.dangerBtn {
+  background: var(--button-danger-bg-default);
+  color: var(--button-danger-text-default);
+}
+
+.dangerBtn:hover {
+  background: var(--button-danger-bg-hover);
+}
+
+.dangerBtn:active {
+  background: var(--button-danger-bg-pressed);
+}
+
+.primaryBtn:active {
+  transform: scale(0.97);
+}
+
+.secondaryBtn:active {
+  transform: scale(0.97);
+}
+
+.dangerBtn:active {
+  transform: scale(0.97);
+}
+
+.ghostBtn {
+  min-height: 40px;
+  padding: 6px 10px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+/* ---------- Tables (stock, bake list) ---------- */
+.table {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-base-mild);
+  border-radius: 20px;
+  background: var(--cream-100);
+}
+
+.tr {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) 90px 160px 100px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border-base-mild);
+}
+
+.trOwner {
+  grid-template-columns: minmax(200px, 2fr) 110px 170px 110px 130px 130px;
+}
+
+.trBake {
+  grid-template-columns: minmax(200px, 2fr) 140px 200px 90px;
+}
+
+.th {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-top: 0;
+  background: var(--bg-surface-mild);
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.th > span {
+  white-space: nowrap;
+}
+
+.rowHidden .prod {
+  opacity: 0.5;
+}
+
+.prod {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.prod img {
+  flex: none;
+  width: 56px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--photo-bg, var(--bg-surface-base));
+}
+
+.prod > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cellNum {
+  font-variant-numeric: tabular-nums;
+}
+
+.priceInput {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 104px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface-base);
+  color: var(--text-secondary);
+}
+
+.priceInput:focus-within {
+  border-color: var(--button-subscribe-bg-default);
+  box-shadow: 0 0 0 3px rgba(233, 160, 27, 0.22);
+}
+
+.priceInput input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- KPIs & panels ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 18px 24px;
+  border: 1px solid var(--border-base-mild);
+  border-radius: 18px;
+  background: var(--cream-100);
+  color: var(--text-secondary);
+}
+
+.kpi strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiStrong {
+  background: var(--button-primary-strong-bg-default);
+  border-color: transparent;
+  color: var(--text-inverse);
+}
+
+.kpiStrong strong {
+  color: var(--text-inverse);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border-base-mild);
+  border-radius: 20px;
+  background: var(--cream-100);
+}
+
+.panel h2 {
+  margin: 0;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.leftBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--border-base-mild);
+}
+
+.leftBar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--text-secondary);
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team li {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1023px) {
+  .main {
+    padding: 16px 24px 40px;
+  }
+
+  .trOwner {
+    grid-template-columns: minmax(0, 2fr) 76px 142px 76px 108px 88px;
+    gap: 10px;
+  }
+
+  .prod {
+    gap: 10px;
+  }
+
+  .prod img {
+    width: 44px;
+    height: 34px;
+  }
+
+  .prod strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tr {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .th {
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    padding: 12px 16px 32px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .toolSelect {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  /* Table rows become cards */
+  .th {
+    display: none;
+  }
+
+  .tr {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .trOwner {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .trBake {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .tr .prod {
+    grid-column: 1 / -1;
+  }
+
+  .tr [data-label] {
+    display: contents;
+  }
+
+  .tr [data-label]::before {
+    content: attr(data-label);
+    align-self: center;
+    color: var(--text-tertiary);
+    font-size: 15px;
+  }
+
+  .tr:nth-child(2) {
+    border-top: 0;
+  }
+
+  .team li {
+    grid-template-columns: 36px 1fr auto;
+  }
+
+  .team li > span:last-child {
+    display: none;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .mainScroll {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .main {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .table {
+    border-color: #999;
+    background: #fff;
+  }
+
+  .kpi {
+    border-color: #999;
+    background: #fff;
+  }
+
+  .panel {
+    border-color: #999;
+    background: #fff;
+  }
+
+  .kpiStrong {
+    background: #fff;
+    color: #000;
+  }
+
+  .kpiStrong strong {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* New orders bar */
+.freshBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-secondary-default);
+  color: var(--text-primary);
+}
+
+.freshBar .ghostBtn {
+  min-height: 0;
+  margin-left: auto;
+}
+
+.drawerFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-base-mild);
+}
+
+.drawerFoot .primaryBtn {
+  flex: 1 1 140px;
+  min-height: 48px;
+}
+
+.drawerFoot .secondaryBtn {
+  flex: 1 1 140px;
+  min-height: 48px;
+}
+
+@media (max-width: 767px) {
+  .drawerFoot {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* ---------- Sales: period comparison chart ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--text-secondary);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ---------- Main scroll area (custom rounded handle) ---------- */
+.mainScroll {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.mainScroll > .main {
+  height: 100%;
+  padding-bottom: 96px; /* room above the Demo pill */
+}
+
+@media (max-width: 767px) {
+  .mainScroll > .main {
+    padding-bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+
+  .tr .cellStepper::before {
+    order: 10;
+  }
+
+  .tr .cellStepper > * {
+    order: 10;
+  }
+
+  .mainScroll {
+    height: auto;
+  }
+
+  .tr [data-label="Price"]::before {
+    order: 9; /* just above the stepper */
+  }
+
+  .tr [data-label="Price"] > * {
+    order: 9; /* just above the stepper */
+  }
+
+  .tr [data-label="Reserved"]::before {
+    order: 2;
+  }
+
+  .tr [data-label="Reserved"] > * {
+    order: 2;
+  }
+
+  .tr [data-label="Pre-ordered"]::before {
+    order: 2;
+  }
+
+  .tr [data-label="Pre-ordered"] > * {
+    order: 2;
+  }
+
+  .tr [data-label="Sold out"]::before {
+    order: 3;
+  }
+
+  .tr [data-label="Sold out"] > * {
+    order: 3;
+  }
+
+  .tr [data-label="In the shop"]::before {
+    order: 4;
+  }
+
+  .tr [data-label="In the shop"] > * {
+    order: 4;
+  }
+
+  .tr [data-label="Total"]::before {
+    order: 5;
+  }
+
+  .tr [data-label="Total"] > * {
+    order: 5;
+  }
+
+  .tr [role="group"] {
+    padding: 2px 3px;
+  }
+
+  .tr [role="group"] button {
+    padding: 5px;
+  }
+
+  .tr [role="group"] button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tr [role="group"] > output {
+    width: 32px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  .tr .priceInput {
+    width: 96px;
+    min-height: 34px;
+  }
+}
+
+.ovenOpen {
+  position: absolute;
+  top: -26px;
+  bottom: -6px;
+  width: 0;
+  border-left: 2px dashed var(--button-primary-subtle-bg-default);
+}
+
+.ovenOpen span {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  color: var(--gold-800);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .main {
+    padding: 20px 24px 40px;
+  }
+}
+
+/* The avatar doubles as "Switch person" */
+.me {
+  padding: 0;
+  border-radius: 999px;
+  color: var(--text-inverse);
+  text-align: left;
+}
+
+.me:hover .avatar {
+  box-shadow: 0 0 0 2px var(--button-primary-subtle-bg-default);
+}
+
+/* Floating tooltips for scrollable charts (drawn on the panel so the scroll box can't clip them) */
+.floatTip {
+  position: absolute;
+  z-index: 8;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--button-primary-strong-bg-default);
+  color: var(--text-inverse);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+}
+
+/* Steppers in the bakery lists: flat (no shadow) */
+.table [role="group"] {
+  box-shadow: none;
+}
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  .trOwner {
+    grid-template-columns: minmax(120px, 1fr) 76px 128px 68px 104px 76px;
+    gap: 12px;
+  }
+
+  .th {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .th > span {
+    white-space: normal; /* two short lines are better than a cut word */
+    line-height: 1.25;
+  }
+
+  .prod img {
+    width: 40px;
+    height: 32px;
+  }
+
+  .prod strong {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .trOwner [role="group"] {
+    padding: 2px 3px;
+  }
+
+  .trOwner [role="group"] button {
+    padding: 5px;
+  }
+
+  .trOwner [role="group"] button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .trOwner [role="group"] > output {
+    width: 32px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  .trOwner .priceInput {
+    width: 100%;
+    min-height: 36px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .trOwner {
+    grid-template-columns: minmax(140px, 1fr) 80px 128px 80px 104px 96px;
+  }
+
+  .th > span {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .trOwner {
+    grid-template-columns: minmax(110px, 1fr) 82px 124px 62px 96px 66px;
+    gap: 10px;
+  }
+
+  .trOwner .prod img {
+    display: none;
+  }
+}
+
+/* Big screens: keep the bakery view centred with room at the sides,
+   instead of stretching charts and cards to the edge. */
+.main > .screen {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}

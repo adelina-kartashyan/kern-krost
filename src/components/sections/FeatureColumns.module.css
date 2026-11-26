@@ -1,0 +1,149 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-72);
+  width: min(var(--content-max), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-32);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 462fr 427fr 467fr;
+  column-gap: 45px;
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-16);
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--corner-radius-16);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.column:hover .image {
+  transform: scale(1.04);
+}
+
+/* Small step number that fades in on hover */
+.step {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  border-radius: var(--corner-radius-24);
+  background: var(--bg-surface-base);
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.column:hover .step {
+  opacity: 1;
+  transform: none;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-10);
+  max-width: 395px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.text {
+  max-width: 291px;
+}
+
+/* Tablet: “Our craft” and “Pickup & Visit” tiles stacked, one per row, with 32px titles */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section[id="our-craft"] .columns,
+  .section[id="pickup-visit"] .columns {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap-48);
+  }
+
+  .section[id="our-craft"] .description,
+  .section[id="pickup-visit"] .description {
+    max-width: none;
+  }
+
+  .section[id="our-craft"] .text,
+  .section[id="pickup-visit"] .text {
+    max-width: 520px;
+  }
+
+  .section[id="our-craft"] h3,
+  .section[id="pickup-visit"] h3 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    gap: var(--gap-32);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap-32);
+  }
+
+  .imageWrap {
+    height: auto !important; /* overrides the desktop height set inline */
+    aspect-ratio: 4 / 3;
+  }
+
+  .step {
+    opacity: 1;
+    transform: none;
+  }
+
+  .content > a,
+  .content > button {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  /* Pickup & Visit on phone (matches Figma Home · Phone):
+     section title + step titles 36/44 semibold, subtitle + step text 20/28 regular */
+  .section[id="pickup-visit"] h2,
+  .section[id="pickup-visit"] .title {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .section[id="pickup-visit"] header p,
+  .section[id="pickup-visit"] .text {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: var(--font-weight-regular);
+  }
+}

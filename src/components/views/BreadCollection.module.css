@@ -1,0 +1,128 @@
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-32);
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-16);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 20px;
+  background: rgba(255, 233, 197, 0.2);
+  color: var(--text-primary);
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-semibold);
+  font-size: 14px;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.pill:hover {
+  background: var(--bg-secondary-default);
+}
+
+.pill[aria-pressed="true"] {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-surface-base);
+}
+
+.count {
+  font-weight: var(--font-weight-regular);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-72);
+  margin-top: calc(-1 * var(--gap-48));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.empty {
+  padding: var(--padding-48);
+  border: 1px dashed var(--border-base-subtle);
+  border-radius: var(--corner-radius-24);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .top {
+    gap: var(--gap-20);
+  }
+
+  /* Category pills scroll sideways instead of wrapping into 3 rows */
+  .filterRow {
+    margin-inline: calc(-1 * var(--page-gutter));
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    padding: 2px var(--page-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--page-gutter);
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .results {
+    gap: var(--gap-32);
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .results > div:last-child > a,
+  .results > div:last-child > button {
+    width: 100%;
+    min-width: 0 !important;
+  }
+}

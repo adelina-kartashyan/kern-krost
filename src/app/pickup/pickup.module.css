@@ -1,0 +1,117 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--gap-48);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-24);
+}
+
+.heroTitle {
+  max-width: 640px;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--text-quaternary);
+}
+
+.heroText {
+  max-width: 560px;
+  color: var(--text-secondary);
+}
+
+.heroImage {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: var(--corner-radius-36);
+}
+
+.how,
+.slots,
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-32);
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-16);
+  margin-top: calc(-1 * var(--gap-72));
+  padding: var(--padding-20) var(--padding-24);
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-16);
+  background: var(--bg-surface-mild);
+  color: var(--text-secondary);
+}
+
+.where strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.whereIcon {
+  flex-shrink: 0;
+}
+
+.whereLink {
+  margin-left: auto;
+  font-weight: var(--font-weight-medium); /* Figma Link button · Large */
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .heroImage {
+    height: 400px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-24);
+  }
+
+  .heroImage {
+    order: -1;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .heroCopy > a,
+  .heroCopy > button {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  /* Figma Pickup step · Row and FAQ item · Phone: body text 16/26 */
+  .how li p,
+  .faq [role="region"] p {
+    font-size: var(--font-size-label-md);
+    line-height: 26px;
+  }
+
+  .where .whereLink {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .where {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: calc(-1 * var(--gap-24));
+    padding: 16px;
+  }
+}

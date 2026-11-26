@@ -1,0 +1,108 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-8);
+  width: 100%;
+  min-width: 0;
+}
+
+.label {
+  color: var(--input-text-label);
+}
+
+.control,
+.selectWrap {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--padding-16);
+  border: 1px solid var(--input-text-border-default);
+  border-radius: var(--input-radius);
+  background: var(--input-text-bg);
+  color: var(--input-text-text);
+  outline: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.control {
+  font-weight: var(--font-weight-regular); /* Figma: 300, 16/26 */
+}
+
+.control::placeholder {
+  color: var(--input-text-placeholder);
+}
+
+/* Figma Input · focus (input field and text area): 1.8px gold border, 4px faint gold ring, no gap */
+.control:focus,
+.selectWrap:focus-within {
+  border-color: #e9a01b; /* INPUT/field/focused */
+  box-shadow:
+    inset 0 0 0 0.8px #e9a01b,
+    0 0 0 4px var(--input-focus-ring); /* INPUT/field/focus ring: 4px faint gold */
+}
+
+input.control:focus {
+  font-weight: var(--font-weight-medium); /* Figma input field · focus: value 500 */
+}
+
+.textarea {
+  min-height: 190px;
+  padding: var(--padding-16);
+  resize: vertical;
+}
+
+/* Figma Input · error: 1.8px dark red border, red text, bold 14 hint */
+.invalid,
+.invalid:focus {
+  border-color: #8f2a1c; /* INPUT/field/text-error */
+  box-shadow: inset 0 0 0 0.8px #8f2a1c;
+  color: #8f2a1c;
+}
+
+.error {
+  color: #8f2a1c;
+  font-weight: var(--font-weight-semibold); /* Figma: Museo 700 */
+}
+
+.hint {
+  color: var(--text-quaternary);
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.selectIcon {
+  display: inline-flex;
+  color: var(--text-primary);
+}
+
+.select {
+  flex: 1;
+  height: 50px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--input-text-text);
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.selectChevron {
+  display: inline-flex;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+/* 16px inputs stop iOS Safari from zooming in on focus */
+@media (max-width: 767px) {
+  .control,
+  .select {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,40 @@
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-72);
+  padding-top: 40px;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19px;
+  margin-top: calc(-1 * var(--gap-72));
+  padding: 40px var(--padding-24) 64px;
+  text-align: center;
+}
+
+.ctaTitle {
+  color: var(--text-primary);
+}
+
+.ctaText {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .top {
+    padding-top: 0;
+  }
+
+  .cta {
+    margin-top: calc(-1 * var(--gap-24));
+    padding: 28px 20px 36px;
+  }
+
+  .cta > a {
+    width: 100%;
+  }
+}

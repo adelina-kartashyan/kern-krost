@@ -1,0 +1,166 @@
+/* Bake list: totals, the oven plan and tonight’s mix. */
+.total {
+  color: var(--text-primary);
+}
+
+.kpiHint {
+  opacity: 0.8;
+}
+
+/* ---------- Bake list: oven plan ---------- */
+.ovenPanel p {
+  margin: 4px 0 0;
+}
+
+.ovenVerdict {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e3efd9;
+  color: #3f7a26;
+}
+
+.ovenLate {
+  background: #f6e1dc;
+  color: #8f2a1c;
+}
+
+.ovenScroll {
+  padding-top: 30px;
+}
+
+.oven {
+  position: relative;
+  min-width: 640px;
+}
+
+.ovenTrack {
+  position: relative;
+  border-radius: 14px;
+  background: var(--bg-surface-base);
+}
+
+.ovenHourLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-base-mild);
+}
+
+.ovenDeck {
+  position: absolute;
+  right: 8px;
+  color: var(--text-quaternary);
+  line-height: 46px;
+}
+
+.ovenLoad {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 6px;
+  overflow: visible;
+  border-radius: 10px;
+  background: #8a4a12;
+  color: var(--text-inverse);
+  text-align: left;
+  box-shadow: 0 0 0 1px var(--cream-100);
+  transition: filter 140ms ease;
+}
+
+.ovenLoadAlt {
+  background: #a8642a;
+}
+
+.ovenLoadOn {
+  filter: brightness(1.15);
+  outline: none;
+  z-index: 3;
+}
+
+.ovenLoad:focus-visible {
+  filter: brightness(1.15);
+  outline: none;
+  z-index: 3;
+}
+
+.ovenName {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.ovenCount {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.ovenName {
+  font-weight: var(--font-weight-semibold);
+}
+
+.ovenCount {
+  opacity: 0.8;
+}
+
+.ovenHours {
+  position: relative;
+  height: 22px;
+  margin-top: 6px;
+  color: var(--text-tertiary);
+}
+
+.ovenHours span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.ovenHours span:first-child {
+  transform: none;
+}
+
+.mix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-base-mild);
+  color: var(--text-secondary);
+}
+
+.mix strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mixTitle {
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ovenHours span:last-child {
+  transform: translateX(-100%);
+}
+
+.ovenPanel {
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .ovenVerdict {
+    display: block;
+    width: 100%;
+    padding: 10px 18px;
+    border-radius: 14px;
+    line-height: 1.35;
+  }
+}

@@ -1,0 +1,447 @@
+/*
+ * Kern & Krost design tokens — mirrored from the Figma variables.
+ *
+ * Naming: each custom property is the Figma variable path in kebab-case,
+ * with the duplicated "SYSTEM/<name>/" tier collapsed, e.g.
+ *   BUTTON SYSTEM/button/primary/strong/bg/default -> --button-primary-strong-bg-default
+ *   NAVIGATION SYSTEM/navigation/header/bg/bg      -> --navigation-header-bg
+ * Typos in Figma names ("deafult", "familty", "Nimeric") are corrected here.
+ * Edit values here and every component follows.
+ */
+
+:root {
+  /* ---------- Primitives ---------- */
+  --cream-300: #fff4dd;
+  --brown-900: #835322;
+  --brown-1000: #4d2e15;
+  --gold-800: #ad700e;
+  --orange-50: #f4ddb940;
+  --cream-100: #fefaf2;
+  --cream-600: rgba(230, 211, 177, 0.11);
+  --cream-800: rgba(234, 202, 146, 0.62);
+  --gold-300: rgba(230, 176, 68, 0.47);
+
+  /* ---------- Typography ---------- */
+  --font-family-heading: "museo-sans-rounded", "Museo Sans Rounded", "Nunito", system-ui, sans-serif;
+  --font-family-body: var(--font-family-heading);
+  --font-family-label: var(--font-family-heading);
+  --font-family-numeric: var(--font-family-heading);
+
+  --font-weight-regular: 300;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 900;
+
+  --font-size-heading-h1: 112px;
+  --font-size-heading-h2: 96px;
+  --font-size-heading-h3: 74px;
+  --font-size-heading-h4: 64px;
+  --font-size-heading-h5: 48px;
+  --font-size-heading-h6: 40px;
+  --font-size-heading-h7: 32px;
+  --font-size-heading-h8: 22px;
+  --line-height-heading-h1: 100px;
+  --line-height-heading-h2: 80px;
+  --line-height-heading-h3: 64px;
+  --line-height-heading-h4: 48px;
+  --line-height-heading-h5: 48px;
+  --line-height-heading-h6: 32px;
+
+  --font-size-body-lg: 32px;
+  --font-size-body-xmd: 24px;
+  --font-size-body-md: 20px;
+  --font-size-body-sm: 18px;
+  --font-size-body-xsm: 16px;
+  --font-size-body-xxsm: 14px;
+  --line-height-body-lg: 40px;
+  --line-height-body-xmd: 32px;
+  --line-height-body-md: 28px;
+  --line-height-body-sm: 27px;
+  --line-height-body-xsm: 26px;
+  --line-height-body-xxsm: 18px;
+
+  --font-size-label-lg: 32px;
+  --font-size-label-xmd: 20px;
+  --font-size-label-md: 16px;
+  --font-size-label-sm: 14px; /* was 12px — raised for legibility */
+  --line-height-label-lg: 32px;
+  --line-height-label-xmd: 22px;
+  --line-height-label-md: 20px;
+  --line-height-label-sm: 20px;
+
+  --font-size-numeric-xl: 96px;
+  --font-size-numeric-lg: 48px;
+  --font-size-numeric-sm: 24px;
+  --line-height-numeric-xl: 100px;
+  --line-height-numeric-sm: 32px;
+
+  /* ---------- Spacing ---------- */
+  --gap-4: 4px;
+  --gap-8: 8px;
+  --gap-10: 10px;
+  --gap-12: 12px;
+  --gap-16: 16px;
+  --gap-20: 20px;
+  --gap-28: 28px;
+  --gap-32: 32px;
+  --gap-24: 24px;
+  --gap-36: 36px;
+  --gap-48: 48px;
+  --gap-56: 56px;
+  --gap-72: 72px;
+  --gap-88: 88px;
+  --gap-96: 96px;
+  --gap-112: 112px;
+  --gap-140: 140px;
+
+  --padding-0: 0px;
+  --padding-2: 2px;
+  --padding-4: 4px;
+  --padding-6: 6px;
+  --padding-8: 8px;
+  --padding-10: 10px;
+  --padding-12: 12px;
+  --padding-14: 14px;
+  --padding-16: 16px;
+  --padding-20: 20px;
+  --padding-22: 22px;
+  --padding-24: 24px;
+  --padding-30: 30px;
+  --padding-32: 32px;
+  --padding-36: 36px;
+  --padding-40: 40px;
+  --padding-48: 48px;
+  --padding-56: 56px;
+  --padding-80: 80px;
+
+  --corner-radius-8: 8px;
+  --corner-radius-10: 10px;
+  --corner-radius-12: 12px;
+  --corner-radius-16: 16px;
+  --corner-radius-24: 24px;
+  --corner-radius-32: 32px;
+  --corner-radius-36: 36px;
+  --corner-radius-40: 40px;
+  --corner-radius-48: 48px;
+  --corner-radius-56: 56px;
+  --corner-radius-72: 72px;
+  --corner-radius-full: 9999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-elevation-base: #eaca929e;
+  --shadow-elevation-subtle: #e9c6946b;
+  --shadow-elevated: 2px 7px 39.4px 5px var(--shadow-elevation-subtle);
+  --shadow-button: 0 7px 7.55px var(--shadow-elevation-base);
+  --shadow-button-sm: 0 4px 6px var(--shadow-elevation-base);
+  --shadow-stepper: 0 3px 4.65px var(--shadow-elevation-base);
+  --shadow-subtle: -1px 1px 7.8px -1px var(--shadow-elevation-subtle);
+
+  /* ---------- Semantic: text / bg / border / icon ---------- */
+  --text-primary: var(--brown-1000);
+  --text-secondary: var(--brown-900);
+  --text-tertiary: #915221;
+  --text-muted: #60564575; /* Figma Text/muted = Cream/1300 at 46% */
+
+  /* Figma ORDER BUTTON/* (component variables) */
+  --order-button-bg-default: transparent;
+  --order-button-bg-hover: #eaca929e; /* BG/surface/hover = Cream/800 at 62% */
+  --order-button-bg-pressed: #eaca929e; /* BG/surface/pressed */
+  --order-button-bg-disabled: #eaca929e; /* BG/surface/pressed */
+  --order-button-border-default: var(--border-base-default);
+  --order-button-border-hover: var(--border-base-strong);
+  --order-button-border-pressed: var(--border-base-strong);
+  --order-button-border-disabled: var(--text-muted); /* Border/base/muted */
+  --order-button-icon-default: var(--text-secondary); /* Icon/secondary */
+  --order-button-icon-hover: var(--text-primary); /* Icon/primary */
+  --order-button-icon-pressed: var(--text-primary);
+  --order-button-icon-disabled: var(--text-muted); /* Icon/muted */
+
+  /* Figma CONTENT/edit/* and CONTENT/button/bg hover (Content edit button) */
+  --content-edit-bg: var(--cream-100); /* BG/surface/subtle */
+  --content-edit-border: var(--border-base-default);
+  --content-edit-text: var(--text-primary);
+  --content-edit-icon: var(--text-primary); /* Icon/primary */
+  --content-button-bg-hover: var(--bg-secondary-default);
+
+  /* Figma HERO CAPTION (component variables) */
+  --hero-caption-bg-default: var(--bg-surface-mild); /* BG/surface/mild = Cream/600 */
+  --hero-caption-bg-hover: var(--bg-secondary-default); /* BG/secondary/default = Cream/400 */
+  --hero-caption-border-default: var(--border-base-mild); /* Border/base/mild */
+  --hero-caption-border-hover: var(--border-base-subtle); /* Border/base/subtle */
+  --hero-caption-name: var(--text-primary);
+  --hero-caption-meta: var(--text-tertiary);
+
+  /* Figma ADDED TAG (component variables) */
+  --added-tag-bg: var(--bg-secondary-default);
+  --added-tag-text: var(--text-secondary);
+  --text-quaternary: #945922; /* was #a76a2e: 3.97:1 on cream, now 5.1:1 (WCAG AA) */
+  --text-inverse: #f9f2e4;
+  --text-accent: #ef9402;
+
+  --bg-surface-base: #f9f2e4;
+  --bg-primary-base-default: var(--brown-900);
+  --bg-primary-bold-default: var(--brown-1000); /* Figma BG/primary/bold/default */
+  --bg-secondary-default: #ffe9c5;
+  --bg-surface-mild: var(--cream-600);
+
+  --border-base-strong: #896440e5;
+  --border-base-subtle: #dcc195; /* was #e6b45b — calmer tan so gold reads as "action" */
+  --border-base-default: #b58633;
+  --border-base-mild: rgba(176, 136, 84, 0.26); /* was gold-300 */
+  --border-inverse-subtle: #f1dfbf; /* was #fddb9d */
+
+  --icon-default: var(--brown-900);
+  --icon-tertiary: #915221;
+
+  /* ---------- Status ---------- */
+  --status-success-bg-strong: #5d983a;
+  /* Darkened from #5d983a / #719f46 to pass WCAG AA (4.5:1) on cream. */
+  --status-success-text-strong: #3f7a26;
+  --status-success-text-subtle: #4a7d2c;
+  --status-warning-text: #a14a07;
+  --status-success-icon: #5d983a;
+  --status-success-border: #5d983a;
+
+  --status-neutral-bg-strong: var(--brown-1000);
+  --status-neutral-text-strong: var(--brown-900);
+
+  /* ---------- Navigation ---------- */
+  --navigation-header-bg: var(--brown-1000);
+  --navigation-header-logo-default: var(--cream-300);
+  --navigation-header-link-default: var(--cream-300);
+  --navigation-header-icon-default: var(--cream-300);
+  --navigation-footer-bg-default: var(--brown-1000);
+  --navigation-footer-title-default: #ef9402;
+  --navigation-footer-link-default: var(--cream-300);
+  --navigation-footer-legal-text: var(--cream-300);
+
+  /* ---------- Buttons ---------- */
+  --button-primary-strong-bg-default: var(--brown-1000);
+  --button-primary-strong-text-default: #f9f2e4;
+  --button-primary-strong-icon-default: #f9f2e4;
+
+  --button-primary-subtle-bg-default: #d38f13;
+  --button-primary-subtle-border-default: var(--gold-800);
+  /* Figma Button · Accent · Disabled (BUTTON SYSTEM / button / primary / subtle, disabled) */
+  --button-primary-subtle-bg-disabled: #8b7b5e30;
+  /* Figma Disabled states for the other button types */
+  --button-secondary-bg-disabled: #8b7b5e30; /* BG/secondary/disabled = Cream/1200 at 19% */
+  --button-secondary-border-disabled: var(--text-muted); /* Border/action/secondary/disabled */
+  --button-primary-strong-bg-disabled: #8b7b5e30; /* BG/surface/disabled */
+  --button-tertiary-bg-disabled: #eaca929e; /* BG/surface/pressed = Cream/800 at 62% */
+  --button-tertiary-border-disabled: var(--text-muted); /* Border/base/muted */
+  --button-text-disabled: var(--text-muted); /* Text/muted */
+  /* Figma Switch */
+  --switch-off-bg: #e9c6946b; /* Cream/700 */
+  --switch-knob: #ffffff; /* Switch knob, white as in Figma */
+  --button-primary-subtle-border-disabled: var(--text-muted); /* Border/action/primary/disabled = Cream/1300 at 46% */
+  --button-primary-subtle-text-disabled: var(--text-muted); /* Text/muted */
+  --button-primary-subtle-icon-disabled: var(--text-muted); /* Icon/muted */
+  --button-primary-subtle-text-default: #3a2210; /* dark text on amber: 5.4:1 (cream was 2.45:1) */
+
+  --button-secondary-bg-default: #ffe9c5;
+  --button-secondary-bg-hover: #fddb9d;
+  --button-secondary-border-default: #b58633;
+  --button-secondary-text-default: var(--brown-900);
+  --button-secondary-icon-default: var(--brown-900);
+
+  --button-tertiary-subtle-bg-default: #f9f2e4;
+  --button-tertiary-subtle-border-default: #fddb9d;
+  --button-tertiary-default-border-default: #b58633;
+  --button-tertiary-default-text-default: var(--brown-900);
+  --button-tertiary-subtle-bg-pressed: #eaca929e;
+  --button-tertiary-subtle-border-pressed: #896440e5;
+  /* BUTTON SYSTEM / wishlist (Figma Button · Type=Wishlist) */
+  /* Figma Text/danger, Text/danger-link */
+  --text-danger: #8f2a1c;
+  --text-danger-link: #a3361a;
+  /* Danger button (Figma: BUTTON SYSTEM/button/danger) — Status/Error/BG/danger, Status/Error/BG/strong */
+  --button-danger-bg-default: #c62828; /* Status/Error/BG/strong = Red/700 */
+  --button-danger-bg-hover: var(--text-danger); /* Status/Error/BG/danger = Red/900 */
+  --button-danger-bg-pressed: #77392e; /* Status/Error/BG/pressed = Red/800 */
+  --button-danger-text-default: var(--text-inverse);
+  --button-wishlist-bg-default: var(--cream-100);
+  --button-wishlist-bg-hover: var(--button-primary-subtle-bg-default);
+  --button-wishlist-bg-pressed: #3a2210;
+  --button-wishlist-border-default: var(--border-base-default);
+  --button-wishlist-border-hover: var(--border-base-strong);
+  --button-wishlist-text-default: var(--text-primary);
+  --button-wishlist-text-hover: var(--text-inverse);
+
+  --button-subscribe-bg-default: #e9a01b;
+  --button-subscribe-border-default: #b58633;
+  --button-subscribe-text-default: var(--brown-1000);
+  --button-subscribe-icon-default: var(--brown-1000);
+
+  --iconbadge-bg-primary-subtle: #d38f13;
+  --iconbadge-icon-on-primary: #f9f2e4;
+
+  /* ---------- Favorite button ---------- */
+  --favorite-button-bg-default: #f9f2e4;
+  --favorite-button-border-default: #e6b45b;
+  --favorite-button-icon-default: var(--text-tertiary); /* was grey #b19475 — read as disabled */
+  --favorite-button-icon-active: #c2410c; /* not in Figma yet: selected state */
+
+  /* ---------- Stepper ---------- */
+  --stepper-container-bg: #f9f2e4;
+  --stepper-container-border: #b58633;
+  --stepper-control-bg: #e6b04447;
+  --stepper-control-icon: var(--brown-900);
+  --stepper-control-value-text: var(--brown-900);
+
+  /* ---------- Dot carousel ---------- */
+  --dotcarousel-default: #d38f13;
+  --dotcarousel-active: var(--brown-1000);
+
+  /* ---------- Product chips & badges ---------- */
+  --product-vegan-text: #23752d;
+  --product-vegan-bg-subtle: #78e94f3b;
+  --product-vegan-border: #23752d;
+  --product-gluten-free-text: var(--brown-900);
+  --product-gluten-free-bg-subtle: #ff990070;
+  --product-gluten-free-border: var(--gold-800);
+  --product-organic-text: #23752d;
+  --product-organic-bg-subtle: #bdd96b40;
+  --product-organic-border: #23752d;
+
+  --product-sale-icon: #f9f2e4;
+  --product-sale-text: #f9f2e4;
+  --product-sale-bg-subtle: #c2410c; /* was #f96921e5 — cream text failed contrast */
+  --product-sale-border: #9a3412;
+  --product-most-loved-icon: #f9f2e4;
+  --product-most-loved-text: #f9f2e4;
+  --product-most-loved-bg-subtle: #9b4e12;
+  --product-most-loved-border: #a84c30;
+  --product-new-arrival-icon: #965d07;
+  --product-new-arrival-text: #965d07;
+  --product-new-arrival-bg-subtle: #f5d453c4;
+  --product-new-arrival-border: #965d07;
+
+  /* ---------- Price & rating ---------- */
+  --price-value: #915221;
+  --price-unit: #915221;
+  --rating-icon-star-filled: #e9a01b;
+  --rating-icon-star-half: #c9b89f99;
+  --rating-text-primary: #915221;
+  --rating-text-secondary: #945922;
+  --map-pin: #ff8000;
+
+  /* ---------- Data display ---------- */
+  --data-progress-track-bg: #e6b04447;
+  --data-progress-fill-bg: #d38f13;
+
+  /* ---------- Avatar ---------- */
+  --avatar-text: var(--brown-900);
+  --avatar-bg-accent-1: #bdd96b40;
+  --avatar-bg-accent-2: #bce2ff66;
+  --avatar-bg-accent-3: #78e94f3b;
+
+  /* ---------- Input ---------- */
+  --input-text-label: var(--brown-1000);
+  --input-text-bg: var(--cream-600);
+  --input-text-border-default: #b58633;
+  --input-text-border-pressed: #896440e5;
+  /* INPUT/field/radius and INPUT/field/focus ring (Figma Input + Password field) */
+  --input-radius: var(--corner-radius-16);
+  --input-focus-ring: var(--gold-300);
+  --input-text-placeholder: #945922;
+  --input-text-text: var(--brown-1000);
+  --input-text-error: #c2410c;
+  --input-subscribe-text: #d38f13;
+  --input-subscribe-bg: #ffffff00;
+  --input-subscribe-border: #b58633;
+
+  /* Background colour of the product photos: placeholders use it so nothing flashes white while photos load */
+  --photo-bg: #f9f0e1;
+
+  /* ---------- Layout ---------- */
+  --page-max: 1920px;
+  --content-max: 1446px;
+  --page-gutter: 48px;
+  /* Header height (was 181px in Figma; slimmed so content starts higher) */
+  --header-h: 96px;
+}
+
+/* =====================================================================
+ * Responsive scale
+ * Breakpoints: mobile ≤ 767px · tablet 768–1199px · desktop ≥ 1200px.
+ * Components keep using the same tokens; only the values shrink.
+ * ===================================================================== */
+@media (max-width: 1199px) {
+  :root {
+    --page-gutter: 32px;
+    --header-h: 80px;
+    --font-size-heading-h1: 80px;
+    --line-height-heading-h1: 76px;
+    --font-size-heading-h2: 72px;
+    --line-height-heading-h2: 68px;
+    --font-size-heading-h3: 60px;
+    --line-height-heading-h3: 56px;
+    --font-size-heading-h4: 52px;
+    --font-size-heading-h5: 40px;
+    --line-height-heading-h5: 44px;
+    --font-size-numeric-xl: 76px;
+    --line-height-numeric-xl: 80px;
+    --gap-140: 112px;
+    --gap-112: 88px;
+    --gap-96: 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 20px;
+
+    --font-size-heading-h1: 44px;
+    --line-height-heading-h1: 44px;
+    --font-size-heading-h2: 40px;
+    --line-height-heading-h2: 42px;
+    --font-size-heading-h3: 36px;
+    --line-height-heading-h3: 38px;
+    --font-size-heading-h4: 32px;
+    --line-height-heading-h4: 40px;
+    --font-size-heading-h5: 32px; /* no 28 heading in Figma: phone h5 is 32/40 */
+    --line-height-heading-h5: 32px;
+    --font-size-heading-h6: 24px;
+    --line-height-heading-h6: 28px;
+    --font-size-heading-h7: 22px;
+    --font-size-heading-h8: 20px;
+
+    --font-size-body-lg: 20px;
+    --line-height-body-lg: 28px;
+    --font-size-body-xmd: 18px;
+    --line-height-body-xmd: 26px;
+    --font-size-body-md: 17px;
+    --line-height-body-md: 25px;
+    --font-size-body-sm: 16px;
+    --line-height-body-sm: 24px;
+
+    --font-size-label-lg: 22px;
+    --line-height-label-lg: 26px;
+    --font-size-label-xmd: 17px;
+    --line-height-label-xmd: 22px;
+
+    --font-size-numeric-xl: 56px;
+    --line-height-numeric-xl: 60px;
+    --font-size-numeric-lg: 36px;
+    --font-size-numeric-sm: 20px;
+
+    /* Section rhythm */
+    --gap-140: 72px;
+    --gap-112: 56px;
+    --gap-96: 40px;
+    --gap-88: 40px;
+    --gap-72: 40px;
+    --gap-56: 32px;
+    --gap-48: 28px;
+
+    --padding-80: 40px;
+    --padding-56: 32px;
+    --padding-48: 28px;
+    --padding-40: 24px;
+    --padding-36: 24px;
+
+    /* Mobile header height, used for sticky offsets */
+    --header-h: 64px;
+  }
+}

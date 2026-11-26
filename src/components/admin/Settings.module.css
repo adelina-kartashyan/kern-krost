@@ -1,0 +1,237 @@
+/* Settings: opening hours, pickup slots, the week at a glance and the team. */
+.panelWide {
+  grid-column: 1 / -1;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Settings */
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hoursRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 132px auto 132px;
+  align-items: center;
+  gap: 8px;
+}
+
+.fieldRow {
+  max-width: 320px;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.slotToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface-base);
+  color: var(--text-primary);
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.slotToggle span {
+  color: var(--text-tertiary);
+}
+
+.slotToggle:active {
+  transform: scale(0.97);
+}
+
+.slotToggle[aria-pressed="true"] {
+  border-color: transparent;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(77, 46, 21, 0.08) 6px 8px), var(--bg-secondary-default);
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.slotToggle[aria-pressed="true"] span {
+  color: var(--gold-800);
+  text-decoration: none;
+}
+
+.roleTag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bg-surface-base);
+  border: 1px solid var(--border-base-mild);
+}
+
+.roleOwner {
+  background: var(--bg-secondary-default);
+  border-color: transparent;
+}
+
+@media (max-width: 1023px) {
+  .settingsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .hoursRow {
+    grid-template-columns: 1fr 1fr auto 1fr;
+  }
+
+  .hoursRow > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hoursRow {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+/* ---------- Settings: week at a glance ---------- */
+.glanceScroll {
+  padding-top: 4px;
+}
+
+.glance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 620px;
+}
+
+.glanceRow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.glanceDay {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 6px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.glanceDay span {
+  color: var(--text-tertiary);
+}
+
+.glanceDay:hover {
+  background: var(--bg-secondary-default);
+}
+
+.glanceTrack {
+  position: relative;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--bg-surface-base);
+}
+
+.glanceOpen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: 9px;
+  background: var(--cream-100);
+}
+
+.glanceSlot {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--cream-100), 0 0 0 1px var(--cream-100);
+}
+
+.glanceSlot:hover {
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+.glanceFull {
+  background: #8a4a12 !important;
+  outline: 2px solid var(--button-primary-subtle-bg-default);
+  outline-offset: -2px;
+}
+
+.swatchFull {
+  background: #8a4a12 !important;
+  outline: 2px solid var(--button-primary-subtle-bg-default);
+  outline-offset: -2px;
+}
+
+.glanceClosed {
+  background: repeating-linear-gradient(135deg, var(--cream-100) 0 3px, #c9a98a 3px 5px) !important;
+}
+
+.swatchClosed {
+  background: repeating-linear-gradient(135deg, var(--cream-100) 0 3px, #c9a98a 3px 5px) !important;
+}
+
+.glanceNow {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--button-primary-subtle-bg-default);
+  z-index: 3;
+}
+
+.glanceHours {
+  position: relative;
+  height: 18px;
+  color: var(--text-tertiary);
+}
+
+.glanceHours span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.glanceHours span:first-child {
+  transform: none;
+}
+
+.glanceHours span:last-child {
+  transform: translateX(-100%);
+}
+
+/* Settings: the opening-hours rows stack when their card gets narrow */
+.hoursPanel {
+  container-type: inline-size;
+}
+
+@container (max-width: 470px) {
+  .hoursRow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    row-gap: 6px;
+  }
+
+  .hoursRow > span:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.hoursRow > div {
+  min-width: 0;
+}
+
+.glancePanel {
+  position: relative;
+}

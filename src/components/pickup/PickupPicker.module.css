@@ -1,0 +1,153 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-16);
+}
+
+.loading {
+  min-height: 160px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-base-subtle);
+  border-radius: var(--corner-radius-12);
+  background: var(--bg-surface-base);
+  color: var(--text-primary);
+  text-align: left;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.day:hover {
+  background: var(--bg-secondary-default);
+}
+
+.day[aria-selected="true"],
+.day[aria-selected="true"]:hover {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+}
+
+.dayMeta {
+  opacity: 0.8;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-base-default);
+  border-radius: var(--corner-radius-8);
+  background: var(--input-text-bg);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.slot:hover:not(:disabled) {
+  background: var(--bg-secondary-default);
+}
+
+.slot[aria-checked="true"],
+.slot[aria-checked="true"]:hover:not(:disabled) {
+  border-color: var(--bg-primary-base-default);
+  background: var(--bg-primary-base-default);
+  color: var(--text-inverse);
+}
+
+.slot:disabled {
+  border-style: dashed;
+  border-color: var(--border-base-mild);
+  background: transparent;
+  color: var(--text-quaternary);
+  cursor: not-allowed;
+}
+
+.slot:disabled .t-label-md,
+.slot:disabled > span:first-child {
+  text-decoration: line-through;
+}
+
+.full {
+  line-height: 14px;
+}
+
+/* Figma Pickup picker: day label and slot time 16/26 medium, slot hint 14/18 light */
+.day > span:first-child,
+.slot > span:first-child {
+  font-weight: var(--font-weight-medium);
+  line-height: 26px;
+}
+
+.slot .full {
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+}
+
+.none {
+  padding: 16px;
+  border: 1px dashed var(--border-base-subtle);
+  border-radius: var(--corner-radius-8);
+  color: var(--text-secondary);
+}
+
+.fav {
+  color: var(--status-success-text-strong);
+}
+
+.error {
+  color: var(--input-text-error);
+}
+
+.compact .day {
+  padding: 8px 12px;
+}
+
+.compact .slots {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.compact .slot {
+  min-height: 40px;
+}
+
+@media (max-width: 767px) {
+  .day,
+  .compact .day {
+    padding: 10px 12px;
+  }
+
+  .slots,
+  .compact .slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .slot,
+  .compact .slot {
+    min-height: 48px;
+  }
+}

@@ -1,0 +1,317 @@
+.tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-4);
+  margin-top: var(--gap-140);
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.taglineArt {
+  display: block;
+  width: 134px;
+  height: auto;
+  margin-bottom: var(--gap-12);
+}
+
+.footer {
+  margin-top: var(--gap-140);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 68px;
+  padding: 146px 0 91px;
+  background: var(--navigation-footer-bg-default);
+  color: var(--navigation-footer-link-default);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-56);
+  width: min(1100px, calc(100% - 2 * var(--page-gutter)));
+}
+
+.logo img {
+  width: 472px;
+  height: auto;
+}
+
+.columns {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-32);
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-16);
+  min-width: 156px;
+}
+
+.column:last-child {
+  min-width: 240px;
+}
+
+.title {
+  color: var(--navigation-footer-title-default);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-12);
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  color: var(--navigation-footer-link-default);
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+/* Underline sweeps in from the left on hover and out to the right on leave. */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--navigation-footer-title-default);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 280ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: #ffd9a0;
+  transform: translateX(3px);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.address {
+  font-style: normal;
+}
+
+.subscribe {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.input {
+  width: 255px;
+  height: 52px;
+  padding: 0 var(--padding-22);
+  border: 2px solid var(--input-subscribe-border);
+  border-radius: var(--corner-radius-56);
+  background: var(--input-subscribe-bg);
+  color: var(--navigation-footer-link-default);
+  outline: none;
+  transition: border-color 140ms ease;
+}
+
+.input::placeholder {
+  color: var(--input-subscribe-text);
+}
+
+.input:focus {
+  border-color: var(--button-subscribe-bg-default);
+}
+
+.inputError {
+  border-color: #e0663a;
+}
+
+.subscribeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-12);
+  height: 52px;
+  padding: 0 var(--padding-22);
+  border: 1px solid var(--button-subscribe-border-default);
+  border-radius: var(--corner-radius-48);
+  background: var(--button-subscribe-bg-default);
+  color: var(--button-subscribe-text-default);
+}
+
+.subscribeBtn:hover {
+  background: #f0ae33;
+}
+
+/* No drop shadow on the footer button (overrides .pressable) */
+.subscribe .subscribeBtn,
+.subscribe .subscribeBtn:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.formMsg {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  color: var(--navigation-footer-title-default);
+  text-align: center;
+}
+
+.divider {
+  width: min(1606px, calc(100% - 2 * var(--page-gutter)));
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #b5863380;
+}
+
+.legal {
+  color: var(--navigation-footer-legal-text);
+  text-align: center;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 1023px) {
+  .footer {
+    gap: 48px;
+    padding: 96px 0 64px;
+  }
+
+  .logo img {
+    width: 320px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .column,
+  .column:last-child {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    gap: 36px;
+    padding: 56px 0 calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .content {
+    align-items: stretch;
+    gap: var(--gap-32);
+  }
+
+  /* Columns read left-aligned under their headings */
+  .column {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Narrow column: each day above its hours */
+  .hoursRow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 6px;
+  }
+
+  .hoursRow > :first-child {
+    color: var(--navigation-footer-title-default);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .socials {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+
+
+  .logo {
+    align-self: center;
+  }
+
+  .logo img {
+    width: 200px;
+  }
+
+  .column {
+    gap: 10px;
+  }
+
+  .list {
+    gap: 4px;
+  }
+
+  /* Bigger tap targets for footer links */
+  .list .link {
+    padding-block: 6px;
+  }
+
+  /* "Find us" sits next to "Help" in the second row */
+  .columns {
+    gap: 32px 12px;
+  }
+
+  .subscribe {
+    flex-direction: column;
+    gap: 12px;
+    width: calc(100% - 2 * var(--page-gutter));
+  }
+
+  .input {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .subscribeBtn {
+    justify-content: center;
+  }
+
+  .legal {
+    padding-inline: var(--page-gutter);
+    text-align: center;
+  }
+}
+
+/* "Pickup until 19:00" under the weekday hours */
+.pickupNote {
+  display: block;
+  opacity: 0.8;
+  font-size: 13px;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .pickupNote {
+    text-align: left;
+  }
+}
