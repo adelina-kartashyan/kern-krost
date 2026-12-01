@@ -95,6 +95,11 @@
   transform: translateY(-4px);
 }
 
+/* Hover on the current step: the tile turns light, so the icon turns dark to stay visible */
+.step.stepNow:hover .stepIcon {
+  color: var(--text-primary);
+}
+
 .stepNow .stepLabel {
   font-weight: var(--font-weight-semibold);
 }
