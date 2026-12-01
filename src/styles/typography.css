@@ -50,6 +50,13 @@
   font-size: var(--font-size-heading-h7);
   line-height: var(--line-height-heading-h6);
 }
+/* Figma Heading/H9/Semibold: 24/32 desktop, 22/32 tablet */
+.t-heading-h9-semibold {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-h9);
+  line-height: var(--line-height-heading-h6);
+}
 .t-heading-h8 {
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-medium);

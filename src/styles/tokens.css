@@ -41,6 +41,7 @@
   --font-size-heading-h6: 40px;
   --font-size-heading-h7: 32px;
   --font-size-heading-h8: 22px;
+  --font-size-heading-h9: 24px; /* Figma Font-size/heading/H9 (Heading/H9 styles) */
   --line-height-heading-h1: 100px;
   --line-height-heading-h2: 80px;
   --line-height-heading-h3: 64px;
@@ -374,6 +375,7 @@
  * ===================================================================== */
 @media (max-width: 1199px) {
   :root {
+    --font-size-heading-h9: 22px;
     --page-gutter: 32px;
     --header-h: 80px;
     --font-size-heading-h1: 80px;
@@ -397,6 +399,7 @@
 
 @media (max-width: 767px) {
   :root {
+    --font-size-heading-h9: 20px;
     --page-gutter: 20px;
 
     --font-size-heading-h1: 44px;

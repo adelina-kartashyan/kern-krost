@@ -35,7 +35,7 @@ export function BakersSection() {
 
               <div className={styles.body}>
                 <div>
-                  <h3 className="t-heading-h8">
+                  <h3 className="t-heading-h9-semibold">
                     {b.name} {b.surname}
                   </h3>
                   <p className={cx(styles.role, "t-label-md")}>{b.role}</p>
