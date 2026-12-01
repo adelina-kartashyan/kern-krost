@@ -17,7 +17,7 @@ export default function PickupPage() {
     <div className={page.page}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <h1 className={cx(styles.heroTitle, "t-heading-h3")}>
+          <h1 className={cx(styles.heroTitle, "t-heading-page-title")}>
             Fresh bread, <span className={styles.accent}>ready</span> when you are.
           </h1>
           <p className={cx(styles.heroText, "t-body-xmd")}>

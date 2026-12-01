@@ -398,6 +398,58 @@
   }
 }
 
+/* Tablet (Figma Home · Tablet, 820): bread carousel on top, then the message left-aligned,
+   title Heading/h1 tablet (80/76 bold), subtitle 32/40 light, two equal buttons side by side */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-32);
+    margin-top: 64px;
+  }
+
+  .media {
+    order: -1;
+    gap: 24px;
+  }
+
+  .stage {
+    height: 358px;
+    aspect-ratio: auto;
+  }
+
+  .copy {
+    gap: var(--gap-24);
+  }
+
+  .text {
+    gap: 24px;
+    max-width: none;
+  }
+
+  .title {
+    max-width: none;
+  }
+
+  .subtitle {
+    max-width: 540px;
+    font-size: 32px;
+    font-weight: var(--font-weight-regular);
+    line-height: 40px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .actions > * {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+}
+
 /* Phones: photo first, then the message and stacked buttons */
 @media (max-width: 767px) {
   .hero {

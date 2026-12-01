@@ -97,8 +97,14 @@
   min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--input-text-text); /* default Input text colour */
   outline: none;
+}
+
+/* Without this the browser shows its own grey placeholder */
+.search input::placeholder {
+  color: var(--input-text-placeholder);
+  opacity: 1;
 }
 
 /* ---------- Orders: board ---------- */

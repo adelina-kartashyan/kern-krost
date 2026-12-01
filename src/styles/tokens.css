@@ -35,6 +35,7 @@
   --font-size-heading-h1: 112px;
   --font-size-heading-h2: 96px;
   --font-size-heading-h3: 74px;
+  --font-size-heading-page-title: 74px; /* Figma Heading/page-title (How pickup works) */
   --font-size-heading-h4: 64px;
   --font-size-heading-h5: 48px;
   --font-size-heading-h6: 40px;
@@ -43,6 +44,7 @@
   --line-height-heading-h1: 100px;
   --line-height-heading-h2: 80px;
   --line-height-heading-h3: 64px;
+  --line-height-heading-page-title: 76px;
   --line-height-heading-h4: 48px;
   --line-height-heading-h5: 48px;
   --line-height-heading-h6: 32px;
@@ -179,6 +181,8 @@
   --text-accent: #ef9402;
 
   --bg-surface-base: #f9f2e4;
+  --bg-surface-subtle: var(--cream-100); /* Figma BG/surface/subtle, lighter cards on the page */
+  --border-base-neutral: #8b7b5e30; /* Figma Border/base/neutral = Cream/1200 */
   --bg-primary-base-default: var(--brown-900);
   --bg-primary-bold-default: var(--brown-1000); /* Figma BG/primary/bold/default */
   --bg-secondary-default: #ffe9c5;
@@ -192,6 +196,7 @@
 
   --icon-default: var(--brown-900);
   --icon-tertiary: #915221;
+  --icon-onprimary: #f9f2e4; /* Figma Icon/onPrimary = Cream/200 */
 
   /* ---------- Status ---------- */
   --status-success-bg-strong: #5d983a;
@@ -377,6 +382,8 @@
     --line-height-heading-h2: 68px;
     --font-size-heading-h3: 60px;
     --line-height-heading-h3: 56px;
+    --font-size-heading-page-title: 60px;
+    --line-height-heading-page-title: 62px;
     --font-size-heading-h4: 52px;
     --font-size-heading-h5: 40px;
     --line-height-heading-h5: 44px;
@@ -398,6 +405,8 @@
     --line-height-heading-h2: 42px;
     --font-size-heading-h3: 36px;
     --line-height-heading-h3: 38px;
+    --font-size-heading-page-title: 36px;
+    --line-height-heading-page-title: 38px;
     --font-size-heading-h4: 32px;
     --line-height-heading-h4: 40px;
     --font-size-heading-h5: 32px; /* no 28 heading in Figma: phone h5 is 32/40 */

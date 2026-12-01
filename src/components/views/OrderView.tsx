@@ -12,7 +12,7 @@ import { haptic } from "@/lib/sound";
 import { PageTitle } from "@/components/page/PageTitle";
 import page from "@/components/page/page.module.css";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight, BreadLoaf, Calendar, Check, Location, Oven, Phone, ShoppingBag, Tick } from "@/components/ui/icons";
+import { ArrowRight, BreadLoaf, Calendar, Check, Location, Oven, Phone, ShoppingBag } from "@/components/ui/icons";
 import styles from "./OrderView.module.css";
 
 const STAGE_ICON = {
@@ -152,7 +152,7 @@ export function OrderView() {
               return (
                 <li key={s.id} className={cx(styles.step, styles[state])} aria-current={state === "current" ? "step" : undefined}>
                   <span className={styles.stepDot} aria-hidden="true">
-                    {state === "done" ? <Tick size={18} /> : STAGE_ICON[s.id]}
+                    {state === "done" ? <Check size={22} /> : STAGE_ICON[s.id]}
                   </span>
                   <span className={styles.stepText}>
                     <span className="t-label-md-bold">{s.label}</span>

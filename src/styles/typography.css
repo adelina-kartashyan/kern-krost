@@ -18,6 +18,13 @@
   font-size: var(--font-size-heading-h3);
   line-height: var(--line-height-heading-h2);
 }
+/* Figma Heading/page-title: page headers, Bold (Font-weight/bold = 900), tight line height (74/76 desktop, 60/62 tablet) */
+.t-heading-page-title {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-heading-page-title);
+  line-height: var(--line-height-heading-page-title);
+}
 .t-heading-h4 {
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-semibold);

@@ -80,28 +80,43 @@
   max-width: 291px;
 }
 
-/* Tablet: “Our craft” and “Pickup & Visit” tiles stacked, one per row, with 32px titles */
+/* Tablet (Figma Home · Tablet, 820): “Our craft” stacked one per row, “Pickup & Visit” three in a row.
+   Photos 368 tall, titles 36/32, text 24/32 light, all centred. */
 @media (min-width: 768px) and (max-width: 1199px) {
-  .section[id="our-craft"] .columns,
-  .section[id="pickup-visit"] .columns {
+  .section[id="our-craft"] .columns {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--gap-48);
+    row-gap: 40px;
+  }
+
+  .section[id="pickup-visit"] .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  .section[id="our-craft"] .imageWrap,
+  .section[id="pickup-visit"] .imageWrap {
+    height: 368px !important; /* overrides the desktop height set inline */
+    border-radius: var(--corner-radius-24);
   }
 
   .section[id="our-craft"] .description,
   .section[id="pickup-visit"] .description {
+    gap: 4px;
     max-width: none;
   }
 
   .section[id="our-craft"] .text,
   .section[id="pickup-visit"] .text {
-    max-width: 520px;
+    max-width: none;
+    font-size: 24px;
+    font-weight: var(--font-weight-regular);
+    line-height: 32px;
   }
 
   .section[id="our-craft"] h3,
   .section[id="pickup-visit"] h3 {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: 36px;
+    line-height: 32px;
   }
 }
 

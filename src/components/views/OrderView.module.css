@@ -11,7 +11,7 @@
   padding: var(--padding-36) var(--padding-40);
   border: 1px solid var(--border-base-mild);
   border-radius: var(--corner-radius-24);
-  background: var(--bg-surface-base);
+  background: var(--bg-surface-subtle);
 }
 
 .status_ready {
@@ -120,35 +120,31 @@
   background: var(--status-success-text-strong);
 }
 
+/* Figma Progress step · Dot (44, icon 22). Icons use Icon/* variables only. */
 .stepDot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--border-base-mild);
+  border: 1px solid var(--border-base-mild);
   border-radius: 50%;
-  background: var(--bg-surface-base);
-  color: var(--text-quaternary);
+  background: var(--bg-surface-subtle);
+  color: var(--icon-tertiary);
 }
 
 .done .stepDot {
   border-color: var(--status-success-text-strong);
   background: var(--status-success-text-strong);
-  color: #fff;
+  color: var(--icon-onprimary);
 }
 
+/* Same for every stage, Ready included: BG/primary/bold/default with a 4px Border/base/neutral ring */
 .current .stepDot {
-  border-color: var(--text-primary);
-  background: var(--text-primary);
-  color: var(--text-inverse);
-  box-shadow: 0 0 0 6px rgba(77, 46, 21, 0.12);
-}
-
-.status_ready .current .stepDot {
-  border-color: var(--status-success-bg-strong);
-  background: var(--status-success-bg-strong);
-  box-shadow: 0 0 0 6px rgba(63, 122, 38, 0.15);
+  border-color: var(--bg-primary-bold-default);
+  background: var(--bg-primary-bold-default);
+  color: var(--icon-onprimary);
+  box-shadow: 0 0 0 4px var(--border-base-neutral);
 }
 
 .stepText {
@@ -174,7 +170,7 @@
   padding: 32px var(--padding-40);
   border: 1px solid var(--border-base-mild);
   border-radius: var(--corner-radius-24);
-  background: var(--bg-surface-base);
+  background: var(--bg-surface-subtle);
   color: var(--text-primary);
 }
 
