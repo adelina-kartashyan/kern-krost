@@ -7,7 +7,7 @@ import { TrustBadges } from "@/components/page/TrustBadges";
 import page from "@/components/page/page.module.css";
 import { PickupPlanner } from "@/components/pickup/PickupPlanner";
 import { Button } from "@/components/ui/Button";
-import { Cart, Clock, HandIcon, Location, ShoppingBag, Store } from "@/components/ui/icons";
+import { Cart, Clock, CreditCard, FreshBread, Location, ShoppingBag } from "@/components/ui/icons";
 import styles from "./pickup.module.css";
 
 export const metadata: Metadata = { title: "How pickup works" };
@@ -24,7 +24,14 @@ export default function PickupPage() {
             Reserve today&apos;s bread online, choose a 30-minute pickup slot, and collect it warm from our shop in
             Munich. No queue, no sold-out surprises.
           </p>
-          <Button variant="primary" href="/bread" iconLeft={<ShoppingBag size={24} />}>
+          <Button variant="primary" href="/bread" iconLeft={
+              <>
+                {/* Figma: cart on desktop and tablet, bag on phone */}
+                <Cart size={24} className={styles.iconWide} />
+                <ShoppingBag size={24} className={styles.iconPhone} />
+              </>
+            }
+          >
             Start your order
           </Button>
         </div>
@@ -43,10 +50,10 @@ export default function PickupPage() {
         </h2>
         <TrustBadges
           items={[
-            { icon: <Cart size={24} />, title: "1. Choose your bread", text: "See what's left from today's bake." },
-            { icon: <Clock size={24} />, title: "2. Pick a slot", text: "Any 30 minutes, up to 3 days ahead." },
-            { icon: <HandIcon size={24} />, title: "3. Pay your way", text: "Online now, or at the counter." },
-            { icon: <Store size={24} />, title: "4. Collect it warm", text: "Your name is on the bag by the door." },
+            { icon: <Cart size={22} />, title: "1. Choose your bread", text: "See what's left from today's bake." },
+            { icon: <Clock size={22} />, title: "2. Pick a slot", text: "Any 30 minutes, up to 3 days ahead." },
+            { icon: <CreditCard size={22} />, title: "3. Pay your way", text: "Online now, or at the counter." },
+            { icon: <FreshBread size={22} />, title: "4. Collect it warm", text: "Your name is on the bag by the door." },
           ]}
         />
       </section>

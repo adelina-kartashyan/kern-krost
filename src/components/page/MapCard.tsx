@@ -3,6 +3,7 @@
 import { SHOP } from "@/data/site";
 import { asset, cx } from "@/lib/format";
 import { useStore } from "@/lib/store";
+import { Gps, MapPin, Store } from "@/components/ui/icons";
 import styles from "./page.module.css";
 
 type Props = {
@@ -13,10 +14,12 @@ type Props = {
   /** Position of the two map controls baked into the image, in px from the top-right corner. */
   controls?: { top: number; right: number; gap: number };
   className?: string;
+  /** Plain map image (no baked-in pin or buttons): draw the bakery pin at x/y (% of the image) and real buttons on top. */
+  pin?: { x: number; y: number };
 };
 
 /** Map card with working controls: "locate" opens Google Maps, "store" copies the address. */
-export function MapCard({ src, width, height, controls = { top: 40, right: 32, gap: 92 }, className }: Props) {
+export function MapCard({ src, width, height, controls = { top: 40, right: 32, gap: 92 }, className, pin }: Props) {
   const { showToast } = useStore();
 
   const copyAddress = async () => {
@@ -33,6 +36,23 @@ export function MapCard({ src, width, height, controls = { top: 40, right: 32, g
       <a href={SHOP.mapsUrl} target="_blank" rel="noreferrer" className={styles.mapLink} aria-label="Open the bakery in Google Maps">
         <img src={asset(src)} alt={`Map showing ${SHOP.name} at ${SHOP.address}`} width={width} height={height} loading="lazy" />
       </a>
+      {pin ? (
+        <>
+          <span className={styles.mapPin} style={{ left: `${pin.x}%`, top: `${pin.y}%` }} aria-hidden="true">
+            <MapPin size={34} />
+            <span className={cx(styles.mapPinLabel, "t-label-md-bold")}>{SHOP.name}</span>
+          </span>
+          <div className={styles.mapButtons}>
+            <a href={SHOP.mapsUrl} target="_blank" rel="noreferrer" className={cx("pressable", styles.mapButton)} aria-label="Show directions" title="Show directions">
+              <Gps size={24} />
+            </a>
+            <button type="button" className={cx("pressable", styles.mapButton)} onClick={copyAddress} aria-label="Copy bakery address" title="Copy bakery address">
+              <Store size={24} />
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
       <a
         href={SHOP.mapsUrl}
         target="_blank"
@@ -50,6 +70,8 @@ export function MapCard({ src, width, height, controls = { top: 40, right: 32, g
         aria-label="Copy bakery address"
         title="Copy bakery address"
       />
+        </>
+      )}
     </div>
   );
 }

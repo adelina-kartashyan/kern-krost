@@ -116,3 +116,18 @@
     padding: 16px;
   }
 }
+
+/* Hero button icon: cart on desktop and tablet, shopping bag on phone (as in Figma) */
+.iconPhone {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .iconWide {
+    display: none;
+  }
+
+  .iconPhone {
+    display: inline-block;
+  }
+}

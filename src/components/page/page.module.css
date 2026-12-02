@@ -333,6 +333,81 @@
   box-shadow: 0 0 0 2px var(--border-base-subtle);
 }
 
+/* Plain map image: the bakery pin and the two buttons are drawn on top */
+.mapPin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  transform: translate(-17px, -100%);
+  color: var(--button-primary-subtle-bg-default);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(36, 20, 7, 0.25));
+}
+
+.mapPin svg {
+  flex-shrink: 0;
+}
+
+.mapPinLabel {
+  padding: 6px 12px;
+  border: 1px solid var(--border-base-mild);
+  border-radius: 999px;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.mapButtons {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+.mapButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border-base-mild);
+  border-radius: var(--corner-radius-24);
+  background: var(--bg-surface-subtle);
+  color: var(--icon-default);
+  cursor: pointer;
+}
+
+.mapButton:hover {
+  background: var(--bg-secondary-default);
+}
+
+@media (max-width: 767px) {
+  .mapButtons {
+    top: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .mapButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mapPin svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mapPinLabel {
+    padding: 4px 10px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+
 /* ================= Image carousel ================= */
 .carousel {
   display: flex;

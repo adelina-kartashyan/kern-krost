@@ -22,7 +22,7 @@ export default function VisitPage() {
 
       <section className={styles.split} aria-label="Address and map">
         <ContactDetails title="Find us here" />
-        <MapCard src="/images/map-location.png" width={758} height={584} />
+        <MapCard src="/images/map-visit.webp" width={758} height={482} pin={{ x: 49, y: 52 }} />
       </section>
 
       <section className={styles.getting} aria-labelledby="getting-title">
